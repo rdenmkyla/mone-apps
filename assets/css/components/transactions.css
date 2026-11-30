@@ -1,0 +1,109 @@
+/* MONE - Daftar transaksi */
+
+.dh {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 800;
+  margin: 22px 4px 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: var(--sf);
+  border-radius: 20px;
+  padding: 11px 14px 11px 11px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(60, 60, 20, .05);
+}
+.ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+.ic.big {
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  border-radius: 16px;
+}
+.m {
+  min-width: 0;
+}
+.row b {
+  font-size: 15px;
+  font-weight: 700;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row small {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+}
+.rt {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.a {
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.del {
+  background: none;
+  border: 0;
+  color: var(--mute);
+  font-size: 16px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+.empty {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 32px 0;
+  text-align: center;
+  line-height: 1.5;
+}
+.mas2 {
+  width: 72px;
+  display: block;
+  margin: 0 auto 8px;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.row.fresh {
+  animation: fresh .7s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes fresh {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(.97);
+    background: var(--fl);
+  }
+  55% {
+    background: var(--fl);
+  }
+}
+
+/* Hover hanya untuk mouse (di HP efeknya bisa "menempel") */
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: var(--card2);
+  }
+}

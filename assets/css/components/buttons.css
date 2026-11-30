@@ -1,0 +1,81 @@
+/* MONE - Tombol & chip */
+
+.lnk {
+  background: none;
+  border: 0;
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 4px 0;
+}
+
+.bk,
+.bg2 {
+  border: 0;
+  border-radius: 99px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: inherit;
+}
+.bk {
+  background: var(--blk);
+  color: var(--onblk);
+}
+.bg2 {
+  background: var(--card2);
+  color: var(--ink);
+}
+
+.rst {
+  border: 0;
+  background: var(--card2);
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 12px;
+  font-family: inherit;
+  padding: 7px 12px;
+  border-radius: 99px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.chip {
+  border: 0;
+  background: var(--card2);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 9px 14px;
+  border-radius: 12px;
+}
+.chip.on {
+  background: var(--blk);
+  color: var(--onblk);
+}
+#qa,
+#cc {
+  margin: 0 0 4px;
+  gap: 8px;
+}
+#qa {
+  margin-top: 10px;
+}
+
+.save {
+  width: 100%;
+  border: 0;
+  background: var(--blk);
+  color: var(--onblk);
+  font-weight: 700;
+  font-size: 16px;
+  font-family: inherit;
+  padding: 17px;
+  border-radius: 99px;
+}

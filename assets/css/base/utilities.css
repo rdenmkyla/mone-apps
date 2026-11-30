@@ -1,0 +1,16 @@
+/* MONE - Kelas utilitas */
+
+.in {
+  color: var(--in);
+}
+
+.out {
+  color: var(--out);
+}
+
+/* Angka panjang tidak boleh keluar kartu */
+.ellip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

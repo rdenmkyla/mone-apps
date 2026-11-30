@@ -1,0 +1,91 @@
+/* MONE - Splash screen */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #FFC83D;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: opacity .45s, visibility .45s;
+  -webkit-tap-highlight-color: transparent;
+}
+#splash.out {
+  opacity: 0;
+  visibility: hidden;
+}
+#spm {
+  animation: spop .75s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+#spm .mas {
+  width: 104px;
+  display: block;
+}
+@keyframes spop {
+  from {
+    transform: scale(.3) rotate(-14deg);
+    opacity: 0;
+  }
+}
+.wm {
+  width: 236px;
+  overflow: visible;
+  margin-top: 6px;
+}
+.wm .l {
+  fill: none;
+  stroke: #2B2200;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sdraw .8s cubic-bezier(.55, 0, .25, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes sdraw {
+  0% {
+    stroke-dashoffset: 1.25;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+.wm .cap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: scap .6s cubic-bezier(.3, 1.6, .5, 1) 1.15s both;
+}
+@keyframes scap {
+  from {
+    opacity: 0;
+    transform: scale(.15);
+  }
+}
+.stg {
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: #2B2200;
+  font-weight: 500;
+  opacity: .9;
+  animation: sfade .6s ease 1.5s both;
+}
+.stg b {
+  font-weight: 900;
+}
+@keyframes sfade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash * {
+    animation: none !important;
+  }
+}

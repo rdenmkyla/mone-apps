@@ -1,0 +1,166 @@
+/* MONE - Isi form di dalam modal (input, segmen, daftar opsi) */
+
+.sub {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--card2);
+  border-radius: 16px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.seg button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font-weight: 800;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 11px;
+  border-radius: 12px;
+}
+.seg .on {
+  background: var(--sf);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.seg .on.o {
+  color: var(--out);
+}
+.seg .on.i {
+  color: var(--in);
+}
+.ar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.amt {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--out);
+  font-weight: 900;
+  font-size: 36px;
+  font-family: inherit;
+  padding: 6px 0;
+  outline: none;
+}
+.amt:focus,
+.amt:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Kolom teks / tanggal selebar form (form catat transaksi) */
+.tf {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--card2);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-weight: 600;
+  font-size: 15px;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.fl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+  margin: 20px 0 10px;
+}
+.f {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.f input {
+  border: 0;
+  background: var(--card2);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  min-width: 0;
+}
+.f label {
+  flex: 1;
+  font-size: 12px;
+  color: var(--mute);
+  font-weight: 700;
+}
+.f label input {
+  width: 100%;
+  margin-top: 4px;
+  display: block;
+}
+
+.opt {
+  width: 100%;
+  border: 0;
+  background: var(--card2);
+  font-weight: 700;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.two .opt {
+  margin: 0;
+  text-align: center;
+}
+.note {
+  background: var(--card2);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin-bottom: 14px;
+  max-height: 40vh;
+  overflow: auto;
+}
+.note.none {
+  color: var(--mute);
+}
+.bi {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.bi input {
+  border: 0;
+  background: var(--card2);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: right;
+  min-width: 0;
+}

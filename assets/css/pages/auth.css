@@ -1,0 +1,121 @@
+/* MONE - Halaman masuk & daftar (login.php, register.php) */
+
+.auth-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.auth {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card {
+  background: var(--sf);
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 18px 44px var(--sh3);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.auth-card h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: -.5px;
+}
+
+.auth-sub {
+  margin: 0 0 18px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.auth-err {
+  margin-bottom: 6px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--out) 14%, transparent);
+  color: var(--out);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.auth-card .fl {
+  display: block;
+  margin-top: 14px;
+}
+
+.auth-submit {
+  margin-top: 22px;
+}
+
+.auth-alt {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-alt a {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ----- Verifikasi kode OTP (verify.php) ----- */
+.auth-ok {
+  margin-bottom: 6px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--in) 14%, transparent);
+  color: var(--in);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: .45em;
+  padding-left: calc(14px + .45em); /* biar angka tetap tampak di tengah */
+}
+
+.auth-resend {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.auth-link {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: underline;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.auth-link:disabled {
+  color: var(--mute);
+  text-decoration: none;
+  cursor: default;
+}

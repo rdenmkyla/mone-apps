@@ -1,0 +1,46 @@
+name: MoneApps CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: self-hosted
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Lint PHP
+      run: |
+        docker run --rm -v "$PWD":/app -w /app php:8.2-cli \
+          sh -c 'for f in $(find . -name "*.php"); do php -l "$f" || exit 1; done'
+
+    - name: Build image
+      run: docker compose build
+
+  deploy:
+    needs: build-and-test
+    runs-on: self-hosted
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Stop existing containers
+      run: docker compose down || true
+
+    - name: Start containers
+      run: docker compose up -d --build
+
+    - name: Wait for service
+      run: |
+        sleep 15
+        docker compose ps
+
+    - name: Health check
+      run: curl -f http://localhost:8080/health.php
+
+    - name: Notify deployment status
+      if: always()
+      run: echo "Status deployment ${{ job.status }}"

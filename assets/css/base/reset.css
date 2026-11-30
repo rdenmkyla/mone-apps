@@ -1,0 +1,50 @@
+/* MONE - Reset & gaya dasar */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background:
+    linear-gradient(180deg, var(--g1) 0, var(--bg) 340px) no-repeat,
+    var(--bg);
+  background-attachment: fixed;
+}
+
+body {
+  color: var(--ink);
+  font-family:
+    ui-rounded,
+    "SF Pro Rounded",
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden; /* cegah geser ke samping di HP */
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: inherit;
+  transition: transform .12s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blk);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

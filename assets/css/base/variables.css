@@ -1,0 +1,70 @@
+/* MONE - Variabel warna & tema
+   Ubah warna di sini. Tema gelap ada dua blok (otomatis & manual) dan harus selalu sama isinya. */
+
+:root {
+  --bg: #F3F3EE;
+  --card: #fff;
+  --sf: #fff;
+  --card2: #EEEEE8;
+  --tip: #F5F5F0;
+  --tiptx: #3A3A36;
+  --g1: #F2EB9E;
+  --ink: #0B0B0B;
+  --mute: #6F6F69;
+  --line: #E6E6DE;
+  --in: #16A05B;
+  --out: #E5484D;
+  --acc: #E9DC6C;
+  --blk: #0B0B0B;
+  --onblk: #fff;
+  --ov: rgba(30, 30, 20, .4);
+  --fl: #FBF5C4;
+  --sh3: rgba(40, 40, 10, .14);
+  color-scheme: light;
+}
+
+/* Tema gelap otomatis (ikut sistem) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bg: #0F0F17;
+    --card: #1A1A25;
+    --sf: #1A1A25;
+    --card2: #252536;
+    --tip: #232334;
+    --tiptx: #D5D5E2;
+    --g1: #2B2A1E;
+    --ink: #F4F4F8;
+    --mute: #9494A8;
+    --line: #2E2E40;
+    --in: #5EEAA8;
+    --out: #FF7A7A;
+    --blk: #F4F4F8;
+    --onblk: #0B0B0B;
+    --ov: rgba(0, 0, 0, .6);
+    --fl: #3A3820;
+    --sh3: rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+
+/* Tema gelap manual (tombol ganti tema) */
+:root[data-theme=dark] {
+  --bg: #0F0F17;
+  --card: #1A1A25;
+  --sf: #1A1A25;
+  --card2: #252536;
+  --tip: #232334;
+  --tiptx: #D5D5E2;
+  --g1: #2B2A1E;
+  --ink: #F4F4F8;
+  --mute: #9494A8;
+  --line: #2E2E40;
+  --in: #5EEAA8;
+  --out: #FF7A7A;
+  --blk: #F4F4F8;
+  --onblk: #0B0B0B;
+  --ov: rgba(0, 0, 0, .6);
+  --fl: #3A3820;
+  --sh3: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

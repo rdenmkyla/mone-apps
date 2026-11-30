@@ -1,0 +1,202 @@
+/* MONE - Kerangka halaman desktop: sidebar kiri + area konten */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  z-index: 4;
+  width: 252px;
+  flex: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 18px 24px;
+  background: var(--sf);
+  border-right: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  height: 44px;
+  padding: 0 8px;
+  margin-bottom: 22px;
+}
+
+#mm {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.mini {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.bw {
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-nav .t {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 15px;
+  font-family: inherit;
+  text-align: left;
+  transition: background .2s, color .2s;
+}
+
+.side-nav .t svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.side-nav .t:hover {
+  background: var(--card2);
+  color: var(--ink);
+}
+
+.side-nav .t.on {
+  background: var(--blk);
+  color: var(--onblk);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--acc);
+  color: #0B0B0B;
+  font-weight: 800;
+  font-size: 15px;
+  font-family: inherit;
+  box-shadow: 0 8px 18px var(--sh3);
+  cursor: pointer;
+}
+
+.add:hover {
+  filter: brightness(1.04);
+}
+
+.add-label {
+  white-space: nowrap;
+}
+
+.side-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.side-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.side-foot small {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.side-user b {
+  display: block;
+  color: var(--ink);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.pill {
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+}
+
+.pill {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  background: var(--card2);
+  border: 0;
+  color: var(--ink);
+  padding: 0;
+  border-radius: 99px;
+}
+
+/* ----- Area konten ----- */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 36px 44px 56px;
+}
+
+#app {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Dashboard 2 kolom: ringkasan di kiri, tab/riwayat di kanan */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.home-grid > div {
+  min-width: 0;
+}
+
+/* Aturan layar kecil (HP & tablet) ada di assets/css/layout/responsive.css */

@@ -1,0 +1,39 @@
+/* MONE - Halaman Riwayat */
+
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 14px;
+}
+.hd h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sf);
+  border-radius: 16px;
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+.sr input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 15px 0;
+  outline: none;
+}
+
+/* Desktop: batasi lebar daftar supaya nyaman dibaca */
+.page-history {
+  max-width: 860px;
+}

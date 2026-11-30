@@ -1,0 +1,176 @@
+/* MONE - Halaman admin (admin.php) */
+
+.admin-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+.admin {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.admin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 18px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.admin-brand img {
+  border-radius: 9px;
+}
+
+.admin-brand em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: .5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: #0B0B0B;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.admin-nav a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--sf);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin h1 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  letter-spacing: -.5px;
+}
+
+.admin-err,
+.admin-ok {
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.admin-err {
+  background: color-mix(in srgb, var(--out) 14%, transparent);
+  color: var(--out);
+}
+
+.admin-ok {
+  background: color-mix(in srgb, var(--in) 14%, transparent);
+  color: var(--in);
+}
+
+.admin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  background: var(--sf);
+  border-radius: 18px;
+}
+
+.admin-av {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #0B0B0B;
+  font-weight: 800;
+}
+
+.admin-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-info b,
+.admin-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-info b {
+  font-size: 15px;
+}
+
+.admin-info small {
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-badge {
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--card2);
+  color: var(--mute);
+  vertical-align: 1px;
+}
+
+.admin-del-form {
+  flex: none;
+  margin: 0;
+}
+
+.admin-del {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--out);
+  border-radius: 99px;
+  background: none;
+  color: var(--out);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-del:active {
+  background: color-mix(in srgb, var(--out) 14%, transparent);
+}
+
+.admin-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--mute);
+  font-weight: 600;
+}
