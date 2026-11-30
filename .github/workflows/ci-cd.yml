@@ -43,4 +43,4 @@ jobs:
 
     - name: Notify deployment status
       if: always()
-      run: echo "Status deployment ${{ job.status }}"
+      run: echo "Status deployment \${{ job.status }}"
