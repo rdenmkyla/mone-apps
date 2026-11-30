@@ -1,4 +1,4 @@
-<?phpp
+<?php
 /**
  * MONE - Manage Our Needs Easily
  * Halaman utama (wajib login). Dashboard dirender oleh JavaScript (assets/js); data disimpan di database MySQL lewat api.php.
