@@ -31,6 +31,14 @@
           <button class="pill" id="th" aria-label="Ganti tema"></button>
           <small>Ganti tema</small>
         </div>
+          <div class="side-row">
+          <button class="pill" id="tut" aria-label="Lihat tutorial" title="Lihat tutorial">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>
+            </svg>
+          </button>
+          <small>Tutorial</small>
+          </div>
         <div class="side-row">
           <a class="pill" href="logout.php" aria-label="Keluar" title="Keluar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

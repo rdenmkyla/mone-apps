@@ -23,6 +23,8 @@ const STORAGE_KEY = "raden.v1";
 const LEGACY_STORAGE_KEY = "kantong.v1";
 const PREFS_KEY = "mone.prefs";
 const IMPORT_FLAG = "mone.importAsked";
+// Penanda tutorial sudah pernah tampil (per browser)
+const TUTORIAL_KEY = "mone.tutorialSeen";
 
 // Kategori versi lama -> kategori baru (dipakai saat memuat data)
 const LEGACY_CATEGORIES = {

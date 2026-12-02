@@ -38,6 +38,7 @@ async function initApp() {
   // Navigasi (sidebar / menu bawah) & tombol catat
   $$(".side-nav .t").forEach((btn) => (btn.onclick = () => goTo(btn.dataset.v)));
   $("#addb").onclick = () => openAddSheet();
+  $("#tut").onclick = openTutorial;
 
   initModal();
   initTheme();
@@ -58,6 +59,7 @@ async function initApp() {
     return showLoadError(err);
   }
   render();
+  maybeStartTutorial();
   setTimeout(() => $("#app").classList.remove("swap"), 700);
 }
 

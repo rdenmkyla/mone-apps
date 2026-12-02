@@ -1,7 +1,7 @@
 // MONE - Service worker (menyimpan file tampilan di cache supaya cepat dimuat)
 // Setiap kali mengubah file CSS/JS, NAIKKAN angka versi di bawah (mone-v36 -> mone-v37),
 // kalau tidak browser tetap memakai file lama dari cache.
-const V = "mone-v36";
+const V = "mone-v37";
 const FILES = [
   "./assets/css/base/variables.css",
   "./assets/css/base/reset.css",
@@ -19,6 +19,7 @@ const FILES = [
   "./assets/css/pages/history.css",
   "./assets/css/pages/auth.css",
   "./assets/css/layout/responsive.css",
+  "./assets/css/components/tutorial.css",
   "./assets/js/config/constants.js",
   "./assets/js/core/helpers.js",
   "./assets/js/core/mascot.js",
@@ -38,6 +39,7 @@ const FILES = [
   "./assets/js/forms/limit.js",
   "./assets/js/forms/backup.js",
   "./assets/js/main.js",
+  "./assets/js/ui/tutorial.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/maskable-512.png",
