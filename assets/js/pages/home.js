@@ -102,11 +102,14 @@ function heroWithoutLimit(isNew) {
 // Dihitung dari periode yang sama dengan kartu limit; periodenya ditulis di atas kartu.
 function summaryTiles(income, spent, hidden, p) {
   const show = (n) => (hidden ? "Rp ••••" : formatRp(n));
-  return `<div class="gl"><span>Ringkasan</span><span>${formatDate(p.start)} – ${formatDate(p.end)}</span></div>
-  <div class="grid">
-    <div class="tile gi"><div><span>Masuk</span><b class="in" title="${show(income)}">${show(income)}</b></div></div>
-    <div class="tile go"><div><span>Keluar</span><b class="out" title="${show(spent)}">${show(spent)}</b></div></div>
-  </div>`;
+  return `<div class="gl"><span>Ringkasan</span><span>${formatDate(p.start)} — ${formatDate(p.end)}</span></div>
+<div class="grid">
+  <div class="tile gi"><div><span>Masuk</span><b class="in" title="${show(income)}">${show(income)}</b></div></div>
+  <div class="tile go"><div><span>Keluar</span><b class="out" title="${show(spent)}">${show(spent)}</b></div></div>
+</div>
+<div class="total-spent" style="margin-top: 12px; text-align: center; font-size: 14px; color: #666;">
+  Total pengeluaran periode ini: <strong>${show(spent)}</strong>
+</div>`;
 }
 
 // ----- Panel di bawah tab (Terakhir / 7 hari / Kategori / Anggaran) -----
