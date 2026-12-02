@@ -5,12 +5,20 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Pakai nama project terpisah supaya stack CI tidak bentrok dengan
+# stack development di /home/raden/mone-apps (project: mone-apps).
+env:
+  COMPOSE_PROJECT_NAME: mone-ci
+
 jobs:
   build-and-test:
     runs-on: self-hosted
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+
+    - name: Check Docker
+      run: docker info > /dev/null
 
     - name: Lint PHP
       run: |
@@ -27,20 +35,33 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Stop existing containers
-      run: docker compose down || true
-
     - name: Start containers
-      run: docker compose up -d --build
+      run: |
+        for i in 1 2 3; do
+          if docker compose up -d --build --remove-orphans; then
+            exit 0
+          fi
+          echo "Percobaan $i gagal, ulangi dalam 10 detik..."
+          sleep 10
+        done
+        exit 1
 
     - name: Wait for service
       run: |
-        sleep 15
+        for i in $(seq 1 30); do
+          if curl -fsS http://localhost:8081/health.php; then
+            echo ""
+            echo "Aplikasi sehat."
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "Aplikasi tidak merespons. Status container:"
         docker compose ps
-
-    - name: Health check
-      run: curl -f http://localhost:8080/health.php
+        echo "Log terakhir:"
+        docker compose logs --tail=50
+        exit 1
 
     - name: Notify deployment status
       if: always()
-      run: echo "Status deployment \${{ job.status }}"
+      run: echo "Status deployment ${{ job.status }}"
