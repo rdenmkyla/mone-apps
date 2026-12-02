@@ -1,7 +1,7 @@
 // MONE - Service worker (menyimpan file tampilan di cache supaya cepat dimuat)
 // Setiap kali mengubah file CSS/JS, NAIKKAN angka versi di bawah (mone-v36 -> mone-v37),
 // kalau tidak browser tetap memakai file lama dari cache.
-const V = "mone-v37";
+const V = "mone-v38";
 const FILES = [
   "./assets/css/base/variables.css",
   "./assets/css/base/reset.css",
