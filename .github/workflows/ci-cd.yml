@@ -9,6 +9,8 @@ on:
 # stack development di /home/raden/mone-apps (project: mone-apps).
 env:
   COMPOSE_PROJECT_NAME: mone-ci
+  # 8082 dipakai stack development, jadi phpMyAdmin CI geser ke 8083
+  PMA_PORT: 8083
 
 jobs:
   build-and-test:
