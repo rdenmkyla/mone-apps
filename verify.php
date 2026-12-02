@@ -73,6 +73,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 
+// Mode development: tampilkan kode OTP di layar supaya bisa daftar tanpa email.
+if (otp_dev_mode() && !empty($_SESSION['dev_otp'])) {
+    $info = 'Mode development: kode OTP kamu ' . (string) $_SESSION['dev_otp'];
+}
+
 $app         = config('app');
 $extraStyles = ['assets/css/pages/auth.css'];
 $verify      = [

@@ -1,28 +1,63 @@
-version: '3.8'
 services:
   web:
     build: .
+    image: mone-app:latest
     ports:
-      - "8080:80"
+      - "8081:80"
     volumes:
+      # Kode dari host, supaya perubahan langsung terlihat tanpa rebuild
       - .:/var/www/html
-    depends_on:
-      - db
     environment:
-      - DB_HOST=db
-      - DB_USER=root
-      - DB_PASSWORD=password
-      - DB_NAME=mone_db
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: mone
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      # 1 = kode OTP ditampilkan di layar (tanpa email). Set 0 untuk email asli.
+      MONE_DEV_OTP: ${MONE_DEV_OTP:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
 
   db:
     image: mysql:8.0
     environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: mone_db
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_DATABASE: mone
     volumes:
       - mysql_data:/var/lib/mysql
+      # Diimpor otomatis saat volume database masih kosong
+      - ./database/mone.sql:/docker-entrypoint-initdb.d/01-mone.sql:ro
     ports:
-      - "3306:3306"
+      # 3307 di host supaya tidak bentrok dengan MySQL Laragon (3306)
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: "3306"
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   mysql_data:

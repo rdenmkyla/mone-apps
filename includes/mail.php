@@ -15,6 +15,10 @@ use PHPMailer\PHPMailer\PHPMailer;
  */
 function kirim_email(string $tujuan, string $subjek, string $isiHtml): ?string
 {
+    if (!is_file('config/mail.php')) {
+        return 'Konfigurasi email belum dibuat. Salin config/mail.example.php menjadi config/mail.php lalu isi akun SMTP.';
+    }
+
     $c = config('mail');
 
     if ($c['username'] === '' || $c['username'] === 'emailkamu@gmail.com') {
@@ -52,4 +56,14 @@ function kirim_email(string $tujuan, string $subjek, string $isiHtml): ?string
         error_log('[MONE mail] ' . $mail->ErrorInfo);
         return $mail->ErrorInfo;
     }
+}
+
+/** Apakah detail error email boleh ditampilkan? Aman kalau config/mail.php belum ada. */
+function mail_error_visible(): bool
+{
+    if (!is_file('config/mail.php')) {
+        return false;
+    }
+    $c = config('mail');
+    return (bool) ($c['tampilkan_error'] ?? false);
 }

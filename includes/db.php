@@ -28,6 +28,7 @@ function db(): PDO
 function db_error_message(Throwable $e): string
 {
     error_log('[MONE] ' . $e->getMessage());
-    return 'Tidak bisa terhubung ke database. Pastikan MySQL di Laragon sudah menyala, '
-         . 'database "mone" sudah dibuat (import database/mone.sql), dan config/database.php benar.';
+    return 'Tidak bisa terhubung ke database. Pastikan MySQL sudah menyala, '
+         . 'database "mone" sudah dibuat (import database/mone.sql), dan pengaturan koneksi '
+         . '(config/database.php atau variabel DB_* di Docker) sudah benar.';
 }

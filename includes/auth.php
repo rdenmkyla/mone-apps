@@ -32,7 +32,7 @@ function current_user(): ?array
     return $_SESSION['user'];
 }
 
-/** Tandai pengguna sudah login. $row berisi kolom id_user dan nama dari tabel users. */
+/** Tandai pengguna sudah login. $row berisi kolom id_user, nama, dan role dari tabel users. */
 function login_user(array $row): void
 {
     session_start_safe();
@@ -40,6 +40,7 @@ function login_user(array $row): void
     $_SESSION['user'] = [
         'id'   => (int) $row['id_user'],
         'nama' => (string) $row['nama'],
+        'role' => (string) ($row['role'] ?? 'user'),
     ];
 }
 
@@ -66,6 +67,16 @@ function require_login(): array
     $user = current_user();
     if ($user === null) {
         redirect('login.php');
+    }
+    return $user;
+}
+
+/** Halaman admin: wajib login dan harus punya role 'admin'. */
+function require_admin(): array
+{
+    $user = require_login();
+    if (($user['role'] ?? 'user') !== 'admin') {
+        redirect('index.php');
     }
     return $user;
 }

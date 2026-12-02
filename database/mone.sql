@@ -26,6 +26,7 @@ CREATE TABLE users (
   nama     VARCHAR(100) NOT NULL,
   email    VARCHAR(100) NOT NULL,
   password VARCHAR(255) NOT NULL COMMENT 'simpan hasil password_hash(), bukan teks asli',
+  role     ENUM('user','admin') NOT NULL DEFAULT 'user',
   PRIMARY KEY (id_user),
   UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB;

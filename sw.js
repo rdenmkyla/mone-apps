@@ -1,7 +1,7 @@
 // MONE - Service worker (menyimpan file tampilan di cache supaya cepat dimuat)
 // Setiap kali mengubah file CSS/JS, NAIKKAN angka versi di bawah (mone-v36 -> mone-v37),
 // kalau tidak browser tetap memakai file lama dari cache.
-const V = "mone-v38";
+const V = "mone-v39";
 const FILES = [
   "./assets/css/base/variables.css",
   "./assets/css/base/reset.css",
@@ -47,7 +47,14 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // Simpan satu per satu: kalau ada satu file yang hilang (404), file lain tetap
+  // tersimpan dan service worker baru tetap aktif. addAll() akan gagal semua.
+  e.waitUntil(
+    caches
+      .open(V)
+      .then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {

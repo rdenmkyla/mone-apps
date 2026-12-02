@@ -26,7 +26,17 @@ function otp_pending(): ?array
 function otp_cancel(): void
 {
     session_start_safe();
-    unset($_SESSION['pending']);
+    unset($_SESSION['pending'], $_SESSION['dev_otp']);
+}
+
+/** Mode development: kode OTP ditampilkan di layar, tidak dikirim lewat email. */
+function otp_dev_mode(): bool
+{
+    $value = getenv('MONE_DEV_OTP');
+    if ($value === false || $value === '') {
+        $value = $_ENV['MONE_DEV_OTP'] ?? $_SERVER['MONE_DEV_OTP'] ?? '';
+    }
+    return in_array(strtolower(trim((string) $value)), ['1', 'true', 'on', 'yes'], true);
 }
 
 /** Detik tersisa sebelum boleh kirim ulang (0 = boleh sekarang). */
@@ -66,12 +76,19 @@ function otp_send_current(): ?string
     session_start_safe();
     $p = $_SESSION['pending'];
 
-    $code  = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-    $error = kirim_email($p['email'], 'Kode verifikasi MONE', otp_email_html((string) $p['nama'], $code));
-    if ($error !== null) {
-        return config('mail')['tampilkan_error']
-            ? 'Email gagal terkirim: ' . $error
-            : 'Email gagal terkirim. Coba lagi sebentar.';
+    $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+    if (otp_dev_mode()) {
+        // Mode development: kode ditampilkan di verify.php, tidak perlu SMTP.
+        $_SESSION['dev_otp'] = $code;
+    } else {
+        $error = kirim_email($p['email'], 'Kode verifikasi MONE', otp_email_html((string) $p['nama'], $code));
+        if ($error !== null) {
+            return mail_error_visible()
+                ? 'Email gagal terkirim: ' . $error
+                : 'Email gagal terkirim. Coba lagi sebentar.';
+        }
+        unset($_SESSION['dev_otp']);
     }
 
     // data kode baru hanya disimpan kalau email benar-benar terkirim

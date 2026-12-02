@@ -26,7 +26,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $error = 'Isi email dan kata sandinya dulu ya.';
     } else {
         try {
-            $st = db()->prepare('SELECT id_user, nama, password FROM users WHERE email = ?');
+            $st = db()->prepare('SELECT id_user, nama, password, role FROM users WHERE email = ?');
             $st->execute([$email]);
             $row = $st->fetch();
             if ($row && password_verify($password, (string) $row['password'])) {

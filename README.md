@@ -3,6 +3,65 @@
 Aplikasi pencatat uang masuk & uang keluar dengan login. Data tersimpan di **database MySQL**,
 tampil rapi di **HP, tablet, dan desktop**.
 
+## Cara menjalankan dengan Docker
+
+Prasyarat: **Docker Desktop** (Windows/macOS) atau Docker Engine + Compose v2.
+
+1. (Opsional) Salin `.env.example` menjadi `.env` lalu ganti `DB_PASSWORD`.
+   Tanpa file `.env`, password bawaan adalah `password`.
+2. Dari folder proyek, jalankan:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. Tunggu service `db` berstatus sehat. Saat volume database masih kosong,
+   `database/mone.sql` otomatis diimpor (tabel + kategori awal dibuat).
+4. Buka **http://localhost:8081**, lalu klik **Daftar** untuk membuat akun.
+5. Database bisa dilihat lewat **http://localhost:8082** (phpMyAdmin) dengan
+   user `root`, password sesuai `.env` (bawaan `password`), atau dari HeidiSQL/DBeaver
+   di `127.0.0.1:3307`, atau lewat terminal:
+
+   ```bash
+   docker compose exec db mysql -uroot -ppassword mone
+   ```
+
+Untuk menjadikan sebuah akun sebagai admin, daftar dulu lewat aplikasi, lalu jalankan
+(contoh dengan password bawaan):
+
+```bash
+docker compose exec db mysql -uroot -ppassword mone \
+  -e "UPDATE users SET role='admin' WHERE email='emailmu@contoh.com';"
+```
+
+Setelah itu buka `http://localhost:8081/admin.php`.
+
+Perintah yang sering dipakai:
+
+```bash
+docker compose logs -f web      # lihat log Apache/PHP
+docker compose down             # hentikan container (data tetap aman)
+docker compose down -v          # hentikan + hapus volume database (data hilang)
+docker compose up -d --build    # build ulang setelah Dockerfile berubah
+```
+
+Catatan:
+
+- Port web `8081` dan MySQL `3307` bisa diubah di `docker-compose.yml` kalau bentrok
+  dengan aplikasi lain (misalnya Laragon).
+- Kredensial database diatur lewat environment `DB_*` di `docker-compose.yml`.
+  `config/database.php` otomatis membacanya; tanpa environment (Laragon) tetap memakai
+  `localhost` / `root` / tanpa password.
+- Folder `vendor/` tidak ikut Git. Entrypoint container menjalankan `composer install`
+  otomatis kalau `vendor/autoload.php` belum ada.
+- `mone.sql` hanya diimpor sekali per volume. Kalau file SQL berubah dan ingin dibuat ulang,
+  jalankan `docker compose down -v` lalu `docker compose up -d --build`
+  (**semua data database akan terhapus**).
+- Mengubah `DB_PASSWORD` di `.env` setelah volume database dibuat juga perlu
+  `docker compose down -v`, karena password root MySQL hanya dipakai saat inisialisasi awal.
+- phpMyAdmin di `http://localhost:8082` hanya untuk pengembangan lokal. Jangan diekspos
+  ke internet tanpa pembatasan akses.
+
 ## Cara menjalankan (Laragon)
 
 1. Salin folder `mone` ke `C:\laragon\www\mone`.
@@ -21,11 +80,20 @@ Butuh PHP 7.4+ dengan ekstensi `pdo_mysql`, `mbstring`, dan `openssl` (sudah akt
 Saat daftar, kode 6 angka dikirim ke email pendaftar lewat PHPMailer (Composer). Akun baru dibuat di database
 **setelah kodenya benar**. Data pendaftaran sementara ditahan di sesi server, jadi tidak ada tabel tambahan.
 
-Pasang sekali:
+### Mode development (tanpa email)
+
+Kalau `MONE_DEV_OTP=1` (sudah diatur di `.env` untuk Docker), kode OTP **ditampilkan langsung
+di halaman verifikasi**, jadi tidak perlu SMTP/Gmail. Cocok untuk development lokal.
+
+### Kirim email asli
+
 1. Di folder proyek jalankan `composer require phpmailer/phpmailer` (membuat folder `vendor/`).
-2. Buat **Sandi aplikasi** Gmail (verifikasi 2 langkah harus aktif): https://myaccount.google.com/apppasswords
-3. Isi `config/mail.php` dengan email dan sandi aplikasi itu.
-4. Coba daftar dengan email yang bisa kamu buka.
+   Di Docker, Composer sudah dijalankan otomatis oleh entrypoint.
+2. Salin `config/mail.example.php` menjadi `config/mail.php`.
+3. Buat **Sandi aplikasi** Gmail (verifikasi 2 langkah harus aktif): https://myaccount.google.com/apppasswords
+   lalu isi `config/mail.php` dengan email dan sandi aplikasi itu.
+4. Set `MONE_DEV_OTP=0` di `.env`, lalu jalankan `docker compose up -d`.
+5. Coba daftar dengan email yang bisa kamu buka.
 
 Aturan kode: berlaku 10 menit, salah 5 kali harus minta kode baru, kirim ulang tiap 60 detik (maksimal 4 kali kirim per pendaftaran).
 Angka-angkanya ada di bagian atas `includes/otp.php`. Kode tidak disimpan asli, hanya hash-nya.
