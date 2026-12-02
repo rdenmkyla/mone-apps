@@ -1,0 +1,9 @@
+# Override khusus CI/CD.
+#
+# Di development, docker-compose.yml me-bind-mount seluruh folder project
+# supaya perubahan kode langsung terlihat. Di CI, mount itu dilepas supaya
+# kode + vendor/ yang sudah dibangun di dalam image yang dipakai. Ini juga
+# mencegah container menulis vendor/ milik root ke folder checkout runner.
+services:
+  web:
+    volumes: !reset []

@@ -11,6 +11,8 @@ env:
   COMPOSE_PROJECT_NAME: mone-ci
   # 8082 dipakai stack development, jadi phpMyAdmin CI geser ke 8083
   PMA_PORT: 8083
+  # Tampilkan OTP di halaman verifikasi (tidak ada SMTP di server CI)
+  MONE_DEV_OTP: 1
 
 jobs:
   build-and-test:
@@ -40,7 +42,7 @@ jobs:
     - name: Start containers
       run: |
         for i in 1 2 3; do
-          if docker compose up -d --build --remove-orphans; then
+          if docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --remove-orphans; then
             exit 0
           fi
           echo "Percobaan $i gagal, ulangi dalam 10 detik..."
@@ -59,9 +61,9 @@ jobs:
           sleep 2
         done
         echo "Aplikasi tidak merespons. Status container:"
-        docker compose ps
+        docker compose -f docker-compose.yml -f docker-compose.ci.yml ps
         echo "Log terakhir:"
-        docker compose logs --tail=50
+        docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --tail=50
         exit 1
 
     - name: Notify deployment status
