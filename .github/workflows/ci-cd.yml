@@ -5,12 +5,8 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
-# Pakai nama project terpisah supaya stack CI tidak bentrok dengan
-# stack development di /home/raden/mone-apps (project: mone-apps).
+# Satu project saja: mone-apps (lihat name: di docker-compose.yml).
 env:
-  COMPOSE_PROJECT_NAME: mone-ci
-  # 8082 dipakai stack development, jadi phpMyAdmin CI geser ke 8083
-  PMA_PORT: 8083
   # Tampilkan OTP di halaman verifikasi (tidak ada SMTP di server CI)
   MONE_DEV_OTP: 1
 
