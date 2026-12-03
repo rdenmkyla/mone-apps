@@ -20,7 +20,7 @@ Prasyarat: **Docker Desktop** (Windows/macOS) atau Docker Engine + Compose v2.
 4. Buka **http://localhost:8081**, lalu klik **Daftar** untuk membuat akun.
 5. Database bisa dilihat lewat **http://localhost:8082** (phpMyAdmin) dengan
    user `root`, password sesuai `.env` (bawaan `password`), atau dari HeidiSQL/DBeaver
-   di `127.0.0.1:3307`, atau lewat terminal:
+   di `127.0.0.1:3317`, atau lewat terminal:
 
    ```bash
    docker compose exec db mysql -uroot -ppassword mone
@@ -34,7 +34,10 @@ docker compose exec db mysql -uroot -ppassword mone \
   -e "UPDATE users SET role='admin' WHERE email='emailmu@contoh.com';"
 ```
 
-Setelah itu buka `http://localhost:8081/admin.php`.
+Setelah itu buka menu **Pengguna** di sidebar (ikon orang) atau `http://localhost:8081/admin.php`.
+Halaman admin menampilkan ringkasan jumlah pengguna/admin/transaksi, daftar pengguna beserta
+statistik (jumlah transaksi, total masuk/keluar, transaksi terakhir), kolom pencarian nama/email,
+dan tombol hapus untuk akun biasa.
 
 Perintah yang sering dipakai:
 
@@ -47,11 +50,11 @@ docker compose up -d --build    # build ulang setelah Dockerfile berubah
 
 Catatan:
 
-- Port web `8081` dan MySQL `3307` bisa diubah di `docker-compose.yml` kalau bentrok
-  dengan aplikasi lain (misalnya Laragon).
-- Kredensial database diatur lewat environment `DB_*` di `docker-compose.yml`.
-  `config/database.php` otomatis membacanya; tanpa environment (Laragon) tetap memakai
-  `localhost` / `root` / tanpa password.
+- Port host bisa diubah di `.env`: `WEB_PORT` (bawaan `8081`), `PMA_PORT` (bawaan `8082`),
+  dan `DB_PORT_HOST` (bawaan `3317`). Ubah kalau bentrok dengan aplikasi lain (misalnya Laragon/XAMPP).
+- Kredensial database diatur lewat `.env` (`DB_PASSWORD`) dan diteruskan ke container
+  sebagai environment `DB_*` oleh `docker-compose.yml`. `config/database.php` otomatis
+  membacanya; tanpa environment (Laragon) tetap memakai `localhost` / `root` / tanpa password.
 - Folder `vendor/` tidak ikut Git. Entrypoint container menjalankan `composer install`
   otomatis kalau `vendor/autoload.php` belum ada.
 - `mone.sql` hanya diimpor sekali per volume. Kalau file SQL berubah dan ingin dibuat ulang,

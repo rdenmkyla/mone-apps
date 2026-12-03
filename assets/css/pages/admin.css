@@ -8,7 +8,7 @@
 
 .admin {
   width: 100%;
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -85,6 +85,84 @@
   color: var(--in);
 }
 
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-card {
+  padding: 12px 14px;
+  background: var(--sf);
+  border-radius: 18px;
+}
+
+.admin-card b {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -.5px;
+}
+
+.admin-card span {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: var(--sf);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.admin-search input:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+
+.admin-search button {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--acc);
+  color: #0B0B0B;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-search a {
+  align-self: center;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-hint {
+  margin: 0 0 10px;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .admin-list {
   list-style: none;
   margin: 0;
@@ -146,6 +224,35 @@
   vertical-align: 1px;
 }
 
+.admin-badge-self {
+  background: color-mix(in srgb, var(--acc) 38%, transparent);
+  color: var(--ink);
+}
+
+.admin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-meta b {
+  display: inline;
+  font-size: inherit;
+  color: var(--ink);
+}
+
+.admin-meta .admin-in {
+  color: var(--in);
+}
+
+.admin-meta .admin-out {
+  color: var(--out);
+}
+
 .admin-del-form {
   flex: none;
   margin: 0;
@@ -173,4 +280,22 @@
   text-align: center;
   color: var(--mute);
   font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .admin-card {
+    padding: 10px;
+  }
+
+  .admin-card b {
+    font-size: 18px;
+  }
+
+  .admin-meta {
+    font-size: 11px;
+  }
+
+  .admin-search button {
+    padding: 0 14px;
+  }
 }
