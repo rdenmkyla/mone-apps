@@ -65,6 +65,21 @@ Catatan:
 - phpMyAdmin di `http://localhost:8082` hanya untuk pengembangan lokal. Jangan diekspos
   ke internet tanpa pembatasan akses.
 
+## CI/CD (GitHub Actions)
+
+Setiap push ke `main` menjalankan `.github/workflows/ci-cd.yml` di self-hosted runner:
+lint PHP -> build image -> deploy project `mone-apps` -> cek `health.php`.
+
+Saat deploy, container `web` dibuat **tanpa bind mount** (memakai kode dari image).
+Untuk kembali ke mode development supaya edit file langsung terlihat, jalankan dari folder proyek:
+
+```bash
+docker compose up -d
+```
+
+`health.php` ikut mengecek koneksi database. Kalau database bermasalah, endpoint
+mengembalikan HTTP 503 sehingga proses deploy dianggap gagal (bukan cuma cek port web).
+
 ## Cara menjalankan (Laragon)
 
 1. Salin folder `mone` ke `C:\laragon\www\mone`.
