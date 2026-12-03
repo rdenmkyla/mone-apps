@@ -7,11 +7,16 @@ tampil rapi di **HP, tablet, dan desktop**.
 
 Prasyarat: **Docker Desktop** (Windows/macOS) atau Docker Engine + Compose v2.
 
+> **Penting (Windows):** jalankan `docker compose` dari **PowerShell/CMD**, bukan dari
+> terminal WSL. Docker Desktop tidak bisa membaca path `/mnt/c/...` milik WSL, sehingga
+> folder proyek ter-mount **kosong** dan semua halaman jadi `404 Not Found`.
+> Kalau ini sudah terjadi, cukup jalankan ulang perintah di bawah dari PowerShell.
+
 1. (Opsional) Salin `.env.example` menjadi `.env` lalu ganti `DB_PASSWORD`.
    Tanpa file `.env`, password bawaan adalah `password`.
 2. Dari folder proyek, jalankan:
 
-   ```bash
+   ```powershell
    docker compose up -d --build
    ```
 
@@ -71,11 +76,15 @@ Setiap push ke `main` menjalankan `.github/workflows/ci-cd.yml` di self-hosted r
 lint PHP -> build image -> deploy project `mone-apps` -> cek `health.php`.
 
 Saat deploy, container `web` dibuat **tanpa bind mount** (memakai kode dari image).
-Untuk kembali ke mode development supaya edit file langsung terlihat, jalankan dari folder proyek:
+Untuk kembali ke mode development supaya edit file langsung terlihat, jalankan dari folder proyek
+lewat **PowerShell/CMD** (bukan WSL, lihat catatan di bagian atas):
 
-```bash
+```powershell
 docker compose up -d
 ```
+
+Selalu pakai perintah yang sama untuk development. Bind mount yang dibuat dari WSL akan
+menghasilkan folder kosong di container dan memunculkan `404 Not Found` di semua halaman.
 
 `health.php` ikut mengecek koneksi database. Kalau database bermasalah, endpoint
 mengembalikan HTTP 503 sehingga proses deploy dianggap gagal (bukan cuma cek port web).

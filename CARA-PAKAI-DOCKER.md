@@ -82,9 +82,13 @@ DB_PORT_HOST=3317
 
 Pastikan **Docker Desktop sudah menyala** (ikon paus di taskbar, status *Engine running*).
 
-Dari folder project:
+> **Penting:** jalankan perintah Docker dari **PowerShell/CMD**, **bukan** dari terminal WSL.
+> Docker Desktop tidak bisa membaca path `/mnt/c/...` milik WSL. Kalau dijalankan dari WSL,
+> folder project ter-mount kosong dan semua halaman menampilkan `404 Not Found`.
 
-```bash
+Dari folder project (PowerShell/CMD):
+
+```powershell
 docker compose up -d --build
 ```
 
