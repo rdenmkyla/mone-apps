@@ -221,3 +221,5 @@ Kategori yang tidak ada di tabel otomatis disimpan sebagai "Lainnya".
 
 Setelah mengubah file CSS/JS, **naikkan angka versi di baris `const V = "mone-v36"` pada `sw.js`**,
 atau saat mengembangkan buka DevTools > Application > Service Workers > centang *Bypass for network*.
+## Troubleshooting: DOcker Desktop tidak berjalan
+jika "docker compose up -d" gagal berarti docker belum berjalan 
