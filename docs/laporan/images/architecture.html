@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MONE Architecture</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { width: 1400px; height: 780px; overflow: hidden; }
+</style>
+</head>
+<body>
+<svg width="1400" height="780" viewBox="0 0 1400 780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="780" fill="#ffffff"/>
+  <text x="60" y="46" font-size="26" font-weight="700" fill="#0f172a">MONE &mdash; System Architecture</text>
+  <text x="60" y="72" font-size="15" fill="#64748b">Containerized PHP + MySQL application with GitHub Actions CI/CD and a self-hosted runner</text>
+
+  <!-- CI/CD layer -->
+  <text x="60" y="118" font-size="13" font-weight="700" fill="#0f766e" letter-spacing="1.5">CI / CD LAYER</text>
+
+  <rect x="60" y="132" width="300" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="210" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">GitHub Repository</text>
+  <text x="210" y="196" text-anchor="middle" font-size="13.5" fill="#475569">branch: main</text>
+  <text x="210" y="218" text-anchor="middle" font-size="13.5" fill="#475569">PHP, CSS, JS, Dockerfile, workflow</text>
+
+  <rect x="450" y="132" width="300" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="600" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">GitHub Actions</text>
+  <text x="600" y="196" text-anchor="middle" font-size="13.5" fill="#475569">MoneApps CI/CD</text>
+  <text x="600" y="218" text-anchor="middle" font-size="13.5" fill="#475569">php lint &rarr; build &rarr; deploy &rarr; health check</text>
+
+  <rect x="840" y="132" width="380" height="110" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1030" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">Self-Hosted Runner</text>
+  <text x="1030" y="196" text-anchor="middle" font-size="13.5" fill="#065f46">laptop-mone &mdash; Ubuntu (WSL)</text>
+  <text x="1030" y="218" text-anchor="middle" font-size="13.5" fill="#065f46">runs docker compose build &amp; up</text>
+
+  <line x1="360" y1="187" x2="442" y2="187" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="401" y="178" text-anchor="middle" font-size="12.5" fill="#475569">git push</text>
+  <line x1="750" y1="187" x2="832" y2="187" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="791" y="178" text-anchor="middle" font-size="12.5" fill="#475569">job</text>
+
+  <!-- deploy arrow down to web and db -->
+  <path d="M 1030 242 L 1030 288 L 565 288 L 565 298" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <path d="M 1030 288 L 1030 298" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <rect x="760" y="272" width="210" height="22" rx="6" fill="#ffffff"/>
+  <text x="865" y="288" text-anchor="middle" font-size="12.5" fill="#0f766e">deploy containers</text>
+
+  <!-- Runtime layer -->
+  <text x="60" y="300" font-size="13" font-weight="700" fill="#0f766e" letter-spacing="1.5">RUNTIME LAYER</text>
+
+  <rect x="60" y="320" width="250" height="140" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="185" y="360" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Browser</text>
+  <text x="185" y="386" text-anchor="middle" font-size="13.5" fill="#475569">User / Administrator</text>
+  <text x="185" y="408" text-anchor="middle" font-size="13.5" fill="#475569">phone, tablet, desktop</text>
+  <text x="185" y="436" text-anchor="middle" font-size="12.5" fill="#94a3b8">PWA + responsive UI</text>
+
+  <rect x="400" y="300" width="330" height="180" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="565" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">web container</text>
+  <text x="565" y="360" text-anchor="middle" font-size="13.5" fill="#1e3a8a">PHP 8.2 + Apache</text>
+  <line x1="430" y1="374" x2="700" y2="374" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="565" y="396" text-anchor="middle" font-size="13" fill="#334155">MONE application</text>
+  <text x="565" y="418" text-anchor="middle" font-size="13" fill="#334155">login, register, OTP, dashboard</text>
+  <text x="565" y="440" text-anchor="middle" font-size="13" fill="#334155">admin, API, health.php</text>
+  <text x="565" y="462" text-anchor="middle" font-size="12.5" fill="#64748b">port 8081</text>
+
+  <rect x="870" y="300" width="350" height="180" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1045" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">db container</text>
+  <text x="1045" y="360" text-anchor="middle" font-size="13.5" fill="#92400e">MySQL 8.0 &mdash; database &quot;mone&quot;</text>
+  <line x1="900" y1="374" x2="1190" y2="374" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="1045" y="396" text-anchor="middle" font-size="13" fill="#78350f">users, categories, transactions</text>
+  <text x="1045" y="418" text-anchor="middle" font-size="13" fill="#78350f">budgets, spending_limits</text>
+  <text x="1045" y="446" text-anchor="middle" font-size="12.5" fill="#92400e">named volume: mysql_data</text>
+  <text x="1045" y="466" text-anchor="middle" font-size="12.5" fill="#64748b">host port 3317 &rarr; container 3306</text>
+
+  <line x1="310" y1="390" x2="392" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="351" y="381" text-anchor="middle" font-size="12.5" fill="#475569">HTTP :8081</text>
+
+  <line x1="730" y1="390" x2="862" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="796" y="381" text-anchor="middle" font-size="12.5" fill="#475569">PDO :3306</text>
+
+  <!-- health check dashed -->
+  <path d="M 565 480 C 565 520, 1045 520, 1045 486" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowTeal)"/>
+  <rect x="750" y="505" width="130" height="22" rx="6" fill="#ffffff"/>
+  <text x="815" y="521" text-anchor="middle" font-size="12.5" fill="#0f766e">health.php</text>
+
+  <!-- phpMyAdmin -->
+  <rect x="400" y="560" width="330" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="565" y="596" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">phpMyAdmin container</text>
+  <text x="565" y="622" text-anchor="middle" font-size="13.5" fill="#475569">phpMyAdmin 5</text>
+  <text x="565" y="644" text-anchor="middle" font-size="13" fill="#475569">visual database management</text>
+  <text x="565" y="666" text-anchor="middle" font-size="12.5" fill="#64748b">port 8082 &rarr; db:3306</text>
+
+  <path d="M 730 625 L 1045 625 L 1045 486" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowAmber)"/>
+  <rect x="880" y="614" width="120" height="22" rx="6" fill="#ffffff"/>
+  <text x="940" y="630" text-anchor="middle" font-size="12.5" fill="#b45309">PMA_HOST=db</text>
+
+  <text x="60" y="748" font-size="12" fill="#94a3b8">Docker Compose project: mone-apps &middot; web + db + phpmyadmin on one private network</text>
+</svg>
+</body>
+</html>
