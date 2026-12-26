@@ -1,0 +1,30 @@
+MONE (PWA) - Manage Our Needs Easily
+1. Buka https://app.netlify.com/drop
+2. Seret SELURUH folder ini (bukan zip-nya) ke halaman itu.
+3. Buka alamat yang diberikan di HP, saat online, tunggu sampai halaman muncul.
+4. Android Chrome: menu titik tiga > "Instal aplikasi". iPhone Safari: Share > "Tambah ke Layar Utama".
+5. Setelah itu bisa dibuka tanpa internet.
+Alternatif: GitHub Pages / Cloudflare Pages / hosting HTTPS apa pun.
+Catatan: data tersimpan per alamat web. Pindahan dari versi lama: pakai Cadangan data di Riwayat > Hapus / reset.
+Catatan tampilan: kalau baru memperbarui berkas, HAPUS dulu aplikasi dari layar utama lalu instal ulang. Chrome menyimpan manifest lama, jadi warna status bar bisa belum ikut berubah sebelum instal ulang.
+
+DEPLOY KE GITHUB PAGES (gratis, HTTPS, PWA tetap jalan)
+- Sudah terpasang di repo rdenmkyla/mone-apps (folder pwa/) -> https://rdenmkyla.github.io/mone-apps/pwa/
+  Pengaturan: repo > Settings > Pages > Source "Deploy from a branch", Branch "main" / "(root)".
+- Kalau mau di repo baru:
+1. Buat repo baru (public) di github.com, lalu unggah SEMUA isi folder ini ke root repo (index.html harus di paling atas, bukan di dalam subfolder).
+2. Repo > Settings > Pages > Build and deployment: Source "Deploy from a branch", Branch "main" / "(root)", lalu Save.
+3. Tunggu 1-2 menit. Alamatnya: https://NAMA.github.io/NAMA-REPO/ (bisa dibuka di HP dan diinstal seperti biasa).
+4. PENTING: data TIDAK pindah sendiri dari Netlify (beda alamat = beda penyimpanan). Di versi Netlify buka Riwayat > Hapus / reset > Cadangkan > "Simpan file". Di versi GitHub buka menu yang sama > "Buka file" (atau tempel teksnya) > Pulihkan.
+5. Pindah ke custom domain / hosting lain juga berarti alamat baru: cadangkan dulu, lalu pulihkan di alamat baru.
+
+STRUKTUR FILE
+index.html            -> kerangka halaman (struktur HTML saja)
+css/style.css         -> semua tampilan / warna / animasi
+js/app.js             -> semua logika aplikasi (data, render, sheet, tema, splash)
+sw.js                 -> service worker (cache offline). Kalau ubah file, naikkan angka versi V di baris pertama
+manifest.webmanifest  -> nama & ikon app
+icons/                -> ikon app
+
+RESPONSIF
+HP: satu kolom + bottom sheet. Tablet (>=640px): kolom lebih lebar, form jadi dialog di tengah (>=700px). Laptop (>=960px): beranda dua kolom. Aturan ada di bagian paling bawah css/style.css.

@@ -3,6 +3,9 @@
 Aplikasi pencatat uang masuk & uang keluar dengan login. Data tersimpan di **database MySQL**,
 tampil rapi di **HP, tablet, dan desktop**.
 
+> **Versi PWA (offline, tanpa server):** file-nya ada di folder [`pwa/`](pwa/) dan bisa langsung dipakai di
+> https://rdenmkyla.github.io/mone-apps/pwa/ — panduan deploy & cadangan datanya ada di [`pwa/BACA-DULU.txt`](pwa/BACA-DULU.txt).
+
 ## Cara menjalankan dengan Docker
 
 Prasyarat: **Docker Desktop** (Windows/macOS) atau Docker Engine + Compose v2.

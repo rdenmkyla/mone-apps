@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F0F17" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>MONE</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MONE">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Splash screen (diisi maskotnya oleh js/app.js) -->
+  <div id="splash" role="presentation">
+    <div id="spm"></div>
+
+    <!-- Logo tulisan MONE: huruf O = koin, N = panah naik, tunas di atas O -->
+    <svg class="wm" viewBox="0 0 362 140" role="img" aria-label="MONE">
+  <path class="l" pathLength="1" style="--d:.15s" d="M10 118V48L48 100L86 48V118"/>
+  <circle class="cf" cx="140" cy="83" r="36" fill="#FFF4C2"/>
+  <circle class="l co" pathLength="1" style="--d:.4s" cx="140" cy="83" r="36"/>
+  <circle class="ri" cx="140" cy="83" r="19"/>
+  <path class="l" pathLength="1" style="--d:.65s" d="M206 118V48L264 118V58"/>
+  <path class="ah" d="M264 34L284 64H244Z"/>
+  <path class="l" pathLength="1" style="--d:.9s" d="M350 48H296V118H350M296 83H342"/>
+  <g class="cap">
+    <path d="M140 44V24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M140 31Q156 8 180 13Q172 39 140 31Z" fill="#5EEAA8" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M140 37Q125 16 103 21Q110 43 140 37Z" fill="#5EEAA8" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>
+
+    <p class="stg"><b>M</b>anage <b>O</b>ur <b>N</b>eeds <b>E</b>asily</p>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand"><span id="mm"></span><svg class="wmh" viewBox="0 14 362 120" role="img" aria-label="MONE">
+  <path class="l" pathLength="1" style="--d:.15s" d="M10 118V48L48 100L86 48V118"/>
+  <circle class="cf" cx="140" cy="83" r="36" fill="#FFF4C2"/>
+  <circle class="l co" pathLength="1" style="--d:.4s" cx="140" cy="83" r="36"/>
+  <circle class="ri" cx="140" cy="83" r="19"/>
+  <path class="l" pathLength="1" style="--d:.65s" d="M206 118V48L264 118V58"/>
+  <path class="ah" d="M264 34L284 64H244Z"/>
+  <path class="l" pathLength="1" style="--d:.9s" d="M350 48H296V118H350M296 83H342"/>
+</svg></div>
+    <button class="pill" id="th" aria-label="Ganti tema"></button>
+  </header>
+
+  <!-- Isi halaman (dirender oleh js/app.js) -->
+  <main id="app" class="swap"></main>
+
+  <!-- Navbar bawah -->
+  <nav>
+    <div class="in2">
+      <div class="tg">
+        <span class="ind" id="ind"></span>
+
+        <button class="t on" data-v="home" aria-label="Beranda">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+          </svg>
+          <span class="nl">Beranda</span>
+        </button>
+
+        <button class="add" id="addb" aria-label="Catat">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <button class="t" data-v="hist" aria-label="Riwayat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span class="nl">Riwayat</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Overlay, bottom sheet, toast & pop-up -->
+  <div class="ov" id="ov"></div>
+  <div class="sheet" id="sh" role="dialog" aria-modal="true" tabindex="-1" aria-hidden="true" inert></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="pop" id="pop" role="alert" aria-live="assertive"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
