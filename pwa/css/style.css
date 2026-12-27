@@ -1637,3 +1637,28 @@ input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .seg .chip:hover, .plr:hover, .add:active { transform: none !important; box-shadow: none !important; }
   .add::after, .bar i.on::after { display: none !important; }
 }
+
+/* ===== Ikon kategori SVG monokrom ===== */
+.cin {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: -4px;
+}
+.ic .cin {
+  width: 20px;
+  height: 20px;
+}
+.ic.big .cin {
+  width: 26px;
+  height: 26px;
+}
+.chip .cin,
+.cr .cin,
+.bgt .cin,
+.bi .cin {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+  margin-right: 3px;
+}

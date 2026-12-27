@@ -2,11 +2,40 @@
 
 // ===== Kategori (+ migrasi kategori lama) =====
 const CK = { out: ["Makan", "Jajan", "Transport", "Belanja", "Tagihan", "Hiburan", "Kesehatan", "Pendidikan", "Rumah", "Lainnya"], in: ["Gaji", "Freelance", "Usaha", "Bonus", "Investasi", "Penjualan", "Hadiah", "Uang saku", "Cashback", "Lainnya"] };
-const IC = { out: { Makan: "🍜", Jajan: "🧋", Transport: "🛵", Belanja: "🛍️", Tagihan: "🧾", Hiburan: "🎬", Kesehatan: "💊", Pendidikan: "📚", Rumah: "🏠", Lainnya: "✨" }, in: { Gaji: "💼", Freelance: "💻", Usaha: "🏪", Bonus: "🎉", Investasi: "📈", Penjualan: "🏷️", Hadiah: "🎁", "Uang saku": "💌", Cashback: "💸", Lainnya: "✨" } };
+const IC = {
+  out: {
+    Makan: '<path d="M5 3v6a2 2 0 0 0 4 0V3M7 11v10M15 3v18M15 3c3 1.5 4 4.5 4 8h-4"/>',
+    Jajan: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2M10 3l1 3"/>',
+    Transport: '<path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 16v3M17 16v3M7 11h10"/>',
+    Belanja: '<path d="M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"/>',
+    Tagihan: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6M9 16h4"/>',
+    Hiburan: '<rect x="3" y="5" width="18" height="14" rx="3"/><play points="10 9 16 12 10 15 10 9"/>',
+    Kesehatan: '<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10Z"/><path d="M12 8v4M10 10h4"/>',
+    Pendidikan: '<path d="M3 6l9-3 9 3-9 3-9-3ZM6 8v6c2 2 4 3 6 3s4-1 6-3V8M21 6v6"/>',
+    Rumah: '<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',
+    Lainnya: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>'
+  },
+  in: {
+    Gaji: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M12 11v2"/>',
+    Freelance: '<rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20M9 19l1-4h4l1 4"/>',
+    Usaha: '<path d="M4 10V5h16v5M3 10h18l-1 10H4L3 10ZM8 10v3a4 4 0 0 0 8 0v-3"/>',
+    Bonus: '<path d="M4 9h16v12H4zM2 5h20v4H2zM12 5v16M12 5C9 1 5 2 6 4.5 6.8 6 10 5 12 5ZM12 5c3-4 7-3 6-.5C17.2 6 14 5 12 5Z"/>',
+    Investasi: '<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+    Penjualan: '<path d="M20 12l-8 8-9-9V4h7l10 8ZM7.5 7.5h.01"/>',
+    Hadiah: '<path d="M4 9h16v12H4zM2 5h20v4H2zM12 5v16M12 5C9 1 5 2 6 4.5 6.8 6 10 5 12 5ZM12 5c3-4 7-3 6-.5C17.2 6 14 5 12 5Z"/>',
+    "Uang saku": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M16 14h2"/>',
+    Cashback: '<path d="M4 8a8 8 0 0 1 14-2M20 16a8 8 0 0 1-14 2M18 2v5h-5M6 22v-5h5"/>',
+    Lainnya: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>'
+  }
+};
+const ic = (t, c) => {
+  const p = (IC[t] || {})[c] || '<path d="M20 12l-8 8-9-9V4h7l10 8ZM7.5 7.5h.01"/>';
+  return '<svg class="cin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}, col = (t, c) => (CC[t] || {})[c] || PAL[[...String(c)].reduce((a, h) => a + h.charCodeAt(0), 0) % PAL.length];
 const CC = { out: { Makan: "#FF9F43", Jajan: "#FF6BA8", Transport: "#4DA3FF", Belanja: "#E879F9", Tagihan: "#FACC15", Hiburan: "#FB7185", Kesehatan: "#34D399", Pendidikan: "#2DD4BF", Rumah: "#A78BFA", Lainnya: "#9CA3AF" }, in: { Gaji: "#38D9F5", Freelance: "#60A5FA", Usaha: "#FFC83D", Bonus: "#A78BFA", Investasi: "#34D399", Penjualan: "#FB923C", Hadiah: "#FF9EB8", "Uang saku": "#5EEAA8", Cashback: "#F472B6", Lainnya: "#9CA3AF" } };
 // ===== Helper: format uang, tanggal, maskot =====
 const PAL = ["#FF9F43", "#4DA3FF", "#E879F9", "#34D399", "#FB7185", "#A78BFA", "#2DD4BF", "#FACC15"];
-const ic = (t, c) => (IC[t] || {})[c] || "🏷️", col = (t, c) => (CC[t] || {})[c] || PAL[[...String(c)].reduce((a, h) => a + h.charCodeAt(0), 0) % PAL.length];
+const _oldcol = (t, c) => (CC[t] || {})[c] || PAL[[...String(c)].reduce((a, h) => a + h.charCodeAt(0), 0) % PAL.length];
 const bub = (t, c, z) => `<span class="ic ${z || ""}" style="background:${col(t, c)}2e">${ic(t, c)}</span>`;
 const esc = (v) => String(v || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
