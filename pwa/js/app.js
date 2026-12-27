@@ -74,27 +74,6 @@ function norm() {
       else S.limit = { amt: +l.amt || 0, start: l.start, end: l.end, recur: "" };
     } else S.limit = null;
   } else S.limit = null;
-  // Rencana beli: uang tersedia (manual) + daftar barang, urut sesuai daftar pengguna.
-  const pl = S.plan && typeof S.plan === "object" && !Array.isArray(S.plan) ? S.plan : {};
-  const mv = pl.money, moneyOk = typeof mv === "number" ? Number.isFinite(mv) : typeof mv === "string" && mv.trim() !== "" && Number.isFinite(+mv);
-  const pPrio = ["wajib", "penting", "pengen"];
-  S.plan = {
-    money: moneyOk ? Math.min(999999999999, Math.max(0, Math.floor(+mv))) : null,
-    items: (Array.isArray(pl.items) ? pl.items : []).filter((x) => x && typeof x === "object").map((x, i) => {
-      const name = String(x.name == null ? "" : x.name).replace(/\s+/g, " ").trim().slice(0, 40);
-      return {
-        id: Number.isFinite(+x.id) && +x.id > 0 ? +x.id : Date.now() + i,
-        name,
-        price: Math.min(999999999999, Math.max(0, Math.floor(+x.price || 0))),
-        prio: pPrio.includes(x.prio) ? x.prio : "pengen",
-        monthly: !!x.monthly,
-        auto: !!x.auto,
-        cat: cln(x.cat) || "Belanja",
-        done: !!x.done,
-        txId: x.txId != null && Number.isFinite(+x.txId) ? +x.txId : null,
-      };
-    }).filter((x) => x.name && x.price > 0),
-  };
 }
 norm();
 const CL = (t) => CK[t].concat((S.xc || {})[t] || []).filter((c, i, a) => a.indexOf(c) === i);
@@ -146,7 +125,6 @@ addEventListener("storage", (e) => {
   }
 });
 let rmo = 0, newId = 0, hv = "last", qv = "", view = "home", ty = "out", cat = "Makan", amt = 0, U = null, tm, lastBig = null, hlim = 50, htype = "all", hmon = "";
-let planPrev, lastBadge, cheerOnce = false, pFresh = 0, cuRaf = 0; // animasi: uang sebelumnya, badge, perayaan, baris baru
 const $ = (s) => document.querySelector(s);
 const RM = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Logo MONE: tumpukan koin (uang) + tunas (tumbuh)
@@ -319,391 +297,6 @@ function toggleHide() {
 }
 // Perkecil font angka panjang supaya tidak meluap di layar kecil
 const fz = (s) => s.length > 14 ? "font-size:clamp(11px,3.5vw,13px)" : s.length > 12 ? "font-size:clamp(12px,3.9vw,15px)" : "";
-// ===== Rencana beli & saran (offline, aturan tetap) =====
-const PLPR = [["wajib", "Wajib"], ["penting", "Penting"], ["pengen", "Pengen"]];
-function newPlanId() {
-  let id = Date.now();
-  while (S.plan.items.some((x) => x.id === id)) id++;
-  return id;
-}
-function newTxId() {
-  let id = Date.now();
-  while (S.tx.some((x) => x.id === id)) id++;
-  return id;
-}
-// Inti perhitungan: urut prioritas Wajib -> Penting -> Pengen, dalam prioritas sama ikut urutan daftar.
-function saran() {
-  const P = S.plan, ready = typeof P.money === "number" && Number.isFinite(P.money), money = ready ? P.money : 0;
-  const items = P.items.filter((x) => !x.done).map((x) => ({ ...x, status: null, short: 0 }));
-  let rem = money;
-  if (ready) PLPR.forEach(([p]) => {
-    items.filter((x) => x.prio === p).forEach((x) => {
-      if (x.price <= rem) {
-        x.status = "beli";
-        rem -= x.price;
-      } else {
-        x.status = x.prio === "pengen" ? "skip" : "tunda";
-        x.short = x.price - rem;
-      }
-    });
-  });
-  const beli = items.filter((x) => x.status === "beli"), belum = items.filter((x) => x.status && x.status !== "beli");
-  const totalBuy = beli.reduce((a, x) => a + x.price, 0), totalUnbought = belum.reduce((a, x) => a + x.price, 0);
-  const remaining = ready ? money - totalBuy : 0;
-  return {
-    ready, money, items, byId: new Map(items.map((x) => [x.id, x])),
-    totalItems: P.items.length,
-    totalAll: items.reduce((a, x) => a + x.price, 0),
-    totalBuy, remaining, totalUnbought,
-    totalShort: ready ? Math.max(0, totalUnbought - remaining) : 0,
-    monthlyBuy: beli.filter((x) => x.monthly).reduce((a, x) => a + x.price, 0),
-    wajibUncovered: ready && items.some((x) => x.prio === "wajib" && x.status !== "beli"),
-    allBought: ready && items.length > 0 && belum.length === 0,
-  };
-}
-// Teks saran bergaya teman; semua nama barang di-escape.
-function saranTeks(a) {
-  const H = (t) => `<span class="plh">${t}</span>`;
-  const nm = (arr) => arr.slice(0, 3).map((x) => esc(x.name)).join(", ") + (arr.length > 3 ? `, dan ${arr.length - 3} lainnya` : "");
-  const nmShort = (arr) => arr.slice(0, 3).map((x) => `${esc(x.name)} (kurang ${H(rp(x.short))})`).join(", ") + (arr.length > 3 ? `, dan ${arr.length - 3} lainnya` : "");
-  if (!a.ready) return a.items.length ? "Uang tersedia belum kamu isi nih. Isi dulu ya, biar aku bisa hitung." : "Isi uang tersedia dulu, terus tulis barang yang lagi kepikiran. Nanti aku bantu bagi-bagi buat kamu.";
-  const rdy = `Uang tersedia ${H(rp(a.money))}, aku hitung ya.`;
-  if (!a.items.length) return a.totalItems ? `${rdy} Semua barang di daftar sudah kamu tandai dibeli. Tambah barang baru kalau ada yang lagi kepikiran.` : `${rdy} Daftar barang kamu masih kosong. Tambahin barang yang lagi kepikiran, nanti aku cek mana yang kebeli.`;
-  const beli = a.items.filter((x) => x.status === "beli"), belum = a.items.filter((x) => x.status !== "beli");
-  let t = rdy + " ";
-  if (a.wajibUncovered) {
-    const wb = belum.filter((x) => x.prio === "wajib");
-    t += `Waduh, uang kamu belum cukup buat semua yang wajib: ${nmShort(wb)}. `;
-    if (beli.length) t += `Yang masih kebeli buat kamu: ${nm(beli)} — total ${H(rp(a.totalBuy))}, sisa ${H(rp(a.remaining))}. `;
-    else t += "Belum ada yang kebeli dulu. ";
-    if (belum.some((x) => x.prio !== "wajib")) t += "Tahan dulu yang lain ya. ";
-  } else if (!belum.length) {
-    t += `Aman! Semua yang ada di daftar kebeli, total ${H(rp(a.totalBuy))}. Sisa ${H(rp(a.remaining))} buat kamu jaga-jaga. `;
-  } else {
-    if (beli.length) t += `Yang kebeli sekarang buat kamu: ${nm(beli)} — total ${H(rp(a.totalBuy))}, sisa ${H(rp(a.remaining))}. `;
-    else t += `Belum ada yang kebeli sekarang — sisa ${H(rp(a.remaining))}. `;
-    t += `Yang belum kebeli: ${nmShort(belum)}. `;
-    if (belum.some((x) => x.status === "skip")) t += "Yang cuma pengen mending skip dulu deh. ";
-  }
-  if (belum.length) t += `Total kurang ${H(rp(a.totalShort))} buat beli semua. `;
-  if (a.monthlyBuy > 0) t += `Ada ${H(rp(a.monthlyBuy) + "/bulan")} yang ikut masuk hitungan ya. `;
-  return t.trim();
-}
-function planRow(x, a, d) {
-  const st = a && a.status; // status & kurang ada di salinan hasil saran(), bukan di item asli
-  const cap = st === "beli" ? '<span class="plst ok">Beli sekarang</span>' : st === "tunda" ? '<span class="plst warn">Tunda dulu</span>' : st === "skip" ? '<span class="plst skip">Skip dulu</span>' : "";
-  const why = a && st && st !== "beli" ? `<span class="plwhy">kurang ${rp(a.short)}</span>` : "";
-  const cls = "plr" + (d != null ? " rin" : "") + (pFresh === x.id ? " prised" : "");
-  return `<div class="${cls}"${d != null ? ` style="--d:${d}ms"` : ""} data-id="${x.id}">
-    <input type="checkbox" class="plcb" id="plc${x.id}" onchange="toggleBought(${x.id}, this.checked)" aria-label="Tandai ${esc(x.name)} sudah dibeli">
-    <button type="button" class="plbody" onclick="itemSheet(${x.id})" aria-label="Ubah ${esc(x.name)}">
-      <span class="pltop"><span class="pln">${esc(x.name)}</span>${x.monthly ? '<span class="pltag">tiap bulan</span>' : ""}${cap}</span>
-      <span class="plmeta"><b>${rp(x.price)}</b>${why}</span>
-    </button>
-  </div>`;
-}
-function planDoneRow(x, d) {
-  const cls = "plr done" + (d != null ? " rin" : "") + (pFresh === x.id ? " prised" : "");
-  return `<div class="${cls}"${d != null ? ` style="--d:${d}ms"` : ""} data-id="${x.id}">
-    <input type="checkbox" class="plcb" id="plc${x.id}" checked onchange="toggleBought(${x.id}, this.checked)" aria-label="Batalkan centang ${esc(x.name)}">
-    <button type="button" class="plbody" onclick="itemSheet(${x.id})" aria-label="Kelola ${esc(x.name)}">
-      <span class="pltop"><span class="pln">${esc(x.name)}</span>${x.monthly ? '<span class="pltag">tiap bulan</span>' : ""}</span>
-      <span class="plmeta"><b>${rp(x.price)}</b><span>sudah dibeli</span></span>
-    </button>
-  </div>`;
-}
-function planHTML() {
-  const P = S.plan, a = saran(), cheer = cheerOnce;
-  cheerOnce = false;
-  const actN = P.items.filter((x) => !x.done).length;
-  let h = `<div class="plhd rin" style="--d:0ms"><h2>Rencana</h2><span class="plhsp">${actN ? actN + " barang aktif" : ""}</span></div>`;
-  h += `<section class="plm rin" style="--d:30ms"><div><p class="plcap">Uang tersedia</p><div class="plmoney${P.money === null ? " none" : ""}" id="plmoney">${P.money === null ? "Belum diisi" : rp(P.money)}</div></div><button type="button" class="plub" onclick="moneySheet()">Ubah</button></section>`;
-  h += `<section class="plchat${cheer ? " cheer" : ""} rin" style="--d:60ms" aria-label="Saran MONE"><div class="plch">${mascot().replace('class="mas"', 'class="mas3"')}<b>MONE</b></div><p id="pladvice">${saranTeks(a)}</p></section>`;
-  h += `<button type="button" class="bk pladd rin" style="--d:90ms" onclick="itemSheet()">+ Tambah barang</button>`;
-  let si = 0;
-  const dRow = () => 110 + Math.min(si++, 8) * 34; // stagger 34ms per baris, dibatasi 8 baris
-  PLPR.forEach(([p, lab]) => {
-    const arr = P.items.filter((x) => !x.done && x.prio === p);
-    if (!arr.length) return;
-    const sum = arr.reduce((s, x) => s + x.price, 0);
-    h += `<section class="plg"><div class="plgt"><span>${lab}</span><small>${arr.length} barang · ${rp(sum)}</small></div>${arr.map((x) => planRow(x, a.byId.get(x.id), dRow())).join("")}</section>`;
-  });
-  const done = P.items.filter((x) => x.done);
-  if (done.length) {
-    const sum = done.reduce((s, x) => s + x.price, 0);
-    h += `<section class="plg pldone"><div class="plgt"><span>Sudah dibeli</span><small>${done.length} barang · ${rp(sum)}</small></div>${done.map((x) => planDoneRow(x, dRow())).join("")}</section>`;
-  }
-  return h;
-}
-// Kartu ringkas "Rencana beli" di Beranda: bikin fitur kelihatan tanpa harus buka tab.
-function planCard(hd) {
-  const P = S.plan, a = saran(), n = a.items.length, done = P.items.length - n, beli = a.items.filter((x) => x.status === "beli").length;
-  let kind, sub, pct = -1;
-  if (!P.items.length) {
-    kind = "empty";
-    sub = "Mau beli apa bulan ini? Aku bantu hitung.";
-  } else if (!a.ready) {
-    kind = "need";
-    sub = n ? `Isi uang tersedia · ${n} barang siap dihitung` : "Isi uang tersedia buat rencana berikutnya";
-  } else if (!n) {
-    kind = "done";
-    sub = `Semua ${done} barang sudah dibeli · tambah barang baru kalau ada`;
-    pct = 100;
-  } else if (beli === n) {
-    kind = "safe";
-    sub = `Aman! Semua ${n} barang kebeli · sisa ${rp(a.remaining)}`;
-    pct = 100;
-  } else if (!beli) {
-    kind = "partial";
-    sub = `Belum ada yang kebeli · sisa ${rp(a.remaining)}`;
-    pct = 0;
-  } else {
-    kind = "partial";
-    sub = `${beli} dari ${n} barang kebeli · sisa ${rp(a.remaining)}`;
-    pct = Math.round(beli / n * 100);
-  }
-  if (hd) sub = sub.replace(/Rp[\d.]+/g, "Rp ••••");
-  const icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/></svg>';
-  const prog = pct >= 0 ? `<span class="plcprog" aria-hidden="true"><i data-w="${pct}"></i></span>` : "";
-  return `<button type="button" class="plcard" data-kind="${kind}" onclick="go('plan')">
-    <span class="plci" aria-hidden="true">${icon}</span>
-    <span class="plct"><span class="plcttl">Rencana beli</span><span class="plcsub">${esc(sub)}</span>${prog}</span>
-    <span class="plcar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
-  </button>`;
-}
-// FLIP: rekam posisi baris sebelum render, lalu geser mulus dari posisi lama ke posisi baru.
-function flipCapture() {
-  if (RM() || view !== "plan") return null;
-  const m = new Map(), sy = window.scrollY || 0;
-  document.querySelectorAll("#app .plr[data-id]").forEach((r) => {
-    const b = r.getBoundingClientRect();
-    m.set(r.dataset.id, { top: b.top + sy });
-  });
-  return m;
-}
-function flipPlay(before, justId) {
-  if (!before) return;
-  const sy = window.scrollY || 0;
-  document.querySelectorAll("#app .plr[data-id]").forEach((r) => {
-    r.classList.remove("rin");
-    if (justId != null && +r.dataset.id === justId) r.classList.add("just");
-    const o = before.get(r.dataset.id);
-    if (!o) return;
-    const b = r.getBoundingClientRect(), dy = o.top - (b.top + sy);
-    if (Math.abs(dy) < 1) return;
-    r.style.transition = "none";
-    r.style.transform = "translateY(" + dy.toFixed(1) + "px)";
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      r.style.transition = "transform .3s cubic-bezier(.22, 1, .36, 1)";
-      r.style.transform = "";
-      setTimeout(() => { r.style.transition = ""; r.style.transform = ""; }, 360);
-    }));
-  });
-}
-function toggleBought(id, on) {
-  const x = S.plan.items.find((q) => q.id === id);
-  if (!x) return render();
-  on = !!on;
-  if (!!x.done === on) return render();
-  const before = flipCapture();
-  if (on) {
-    x.done = true;
-    if (typeof S.plan.money === "number") S.plan.money = Math.max(0, S.plan.money - x.price);
-    if (x.auto) {
-      const tid = newTxId();
-      S.tx.push({ id: tid, t: "out", c: x.cat || "Belanja", a: x.price, d: today(), n: x.name });
-      x.txId = tid;
-    } else x.txId = null;
-    if (S.plan.items.every((q) => q.done)) cheerOnce = true; // semua barang sudah dibeli -> maskot ikut senang
-  } else {
-    x.done = false;
-    if (typeof S.plan.money === "number") S.plan.money += x.price;
-    if (x.txId != null) {
-      S.tx = S.tx.filter((q) => q.id !== x.txId);
-      x.txId = null;
-    }
-  }
-  save();
-  render();
-  flipPlay(before, id);
-  const cb = document.getElementById("plc" + id); // render mengganti DOM: kembalikan fokus ke checkbox baris ini
-  if (cb) try { cb.focus({ preventScroll: true }); } catch (e) {}
-  toast(on ? (x.auto ? "Dibeli & tercatat di pengeluaran" : "Ditandai sudah dibeli") : "Ditandai belum dibeli");
-}
-function delItem(id) {
-  snap();
-  S.plan.items = S.plan.items.filter((q) => q.id !== id);
-  save();
-  render();
-  const ab = document.querySelector(".pladd");
-  if (ab) try { ab.focus({ preventScroll: true }); } catch (e) {}
-  undoToast("Barang dihapus");
-}
-function moneySheet() {
-  const cur = S.plan.money;
-  open(`<h3>Uang tersedia</h3><p class="sub">Isi uang yang benar-benar ada di rekening/dompetmu sekarang. Angka ini khusus Rencana, nggak nyambung ke transaksi MONE.</p>
-  <div class="ar"><input class="amt" id="plmi" enterkeyhint="done" inputmode="numeric" placeholder="Rp0" value="${cur === null ? "" : "Rp" + cur.toLocaleString("id-ID")}" aria-label="Uang tersedia" style="color:var(--ink)"><button type="button" class="rst" id="plmr">Reset</button></div>
-  <div class="chips" id="plmc">${[50000, 100000, 200000, 500000, 1000000].map((v) => `<button type="button" class="chip" data-v="${v}">${v >= 1e6 ? v / 1e6 + "jt" : v / 1e3 + "rb"}</button>`).join("")}</div>
-  <button type="button" class="save" id="plms">Simpan</button>`);
-  let val = cur === null ? 0 : cur;
-  const inp = $("#plmi"), set = (v) => {
-    val = v;
-    inp.value = v ? "Rp" + v.toLocaleString("id-ID") : "";
-  };
-  money(inp, set);
-  if (cur === null) inp.value = "";
-  $("#plmr").onclick = () => {
-    set(0);
-    inp.value = "";
-    inp.focus();
-  };
-  $("#plmc").onclick = (e) => {
-    const b = e.target.closest("[data-v]");
-    if (b) set(+b.dataset.v);
-  };
-  const back = () => {
-    const b = document.querySelector(".plub");
-    if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
-  };
-  $("#plms").onclick = () => {
-    const raw = inp.value.replace(/\D/g, "");
-    if (raw === "") {
-      S.plan.money = null;
-      save();
-      close();
-      render();
-      back();
-      return toast("Uang tersedia dikosongkan");
-    }
-    const v = Math.min(parseInt(raw, 10) || 0, 999999999999);
-    if (!v) {
-      inp.focus();
-      return toast("Isi jumlah uang tersedia");
-    }
-    S.plan.money = v;
-    save();
-    close();
-    render();
-    back();
-    toast("Uang tersedia tersimpan");
-  };
-  inp.focus();
-}
-function itemSheet(id) {
-  const x = id != null ? S.plan.items.find((q) => q.id === id) : null;
-  if (id != null && !x) return;
-  if (x && x.done) {
-    open(`<h3>${esc(x.name)}</h3><p class="sub">Barang ini sudah ditandai dibeli. Bisa dibatalkan centangnya atau dihapus dari rencana.</p>
-    <div class="two"><button type="button" class="opt" id="plundo">Batal centang</button><button type="button" class="opt" id="pldel" style="color:var(--out)">Hapus</button></div>`);
-    $("#plundo").onclick = () => {
-      close();
-      toggleBought(x.id, false);
-    };
-    $("#pldel").onclick = () => {
-      close();
-      delItem(x.id);
-    };
-    return;
-  }
-  let prio = x ? x.prio : "pengen", auto = x ? x.auto : false, pcat = x ? x.cat : "Belanja";
-  if (!CL("out").includes(pcat)) pcat = "Belanja";
-  open(`<h3>${x ? "Ubah barang" : "Tambah barang"}</h3>
-  <p class="fl">Nama barang</p><div class="f"><input id="plnm" maxlength="40" placeholder="Contoh: Shampoo" autocomplete="off" value="${esc(x ? x.name : "")}" aria-label="Nama barang"></div>
-  <p class="fl">Harga</p><div class="ar"><input class="amt" id="plpr" enterkeyhint="done" inputmode="numeric" placeholder="Rp0" autocomplete="off" value="${x ? "Rp" + x.price.toLocaleString("id-ID") : ""}" aria-label="Harga barang" style="color:var(--ink)"><button type="button" class="rst" id="plprr">Reset</button></div>
-  <p class="fl">Prioritas</p><div class="chips" id="plpri" role="group" aria-label="Prioritas">${PLPR.map(([p, lab]) => `<button type="button" class="chip${p === prio ? " on" : ""}" data-p="${p}">${lab}</button>`).join("")}</div>
-  <div class="plchk"><label class="plck"><input type="checkbox" id="plmo"${x && x.monthly ? " checked" : ""}><span>Langganan / tiap bulan</span></label></div>
-  <div class="plchk"><label class="plck"><input type="checkbox" id="plauto"${auto ? " checked" : ""}><span>Catat otomatis ke pengeluaran MONE saat dicentang</span></label></div>
-  <div id="plcatw"${auto ? "" : " hidden"}><p class="fl">Kategori pengeluaran</p><select id="plcat" class="plsel" aria-label="Kategori pengeluaran">${CL("out").map((c) => `<option value="${esc(c)}"${c === pcat ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
-  ${x ? `<p class="fl">Urutan (di dalam prioritas yang sama)</p><div class="two"><button type="button" class="opt" id="plup">↑ Naik</button><button type="button" class="opt" id="pldn">↓ Turun</button></div><button type="button" class="opt" id="pldel" style="color:var(--out);margin-top:12px">Hapus barang</button>` : ""}
-  <button type="button" class="save" id="plsv">${x ? "Simpan perubahan" : "Tambah barang"}</button>`);
-  const nm = $("#plnm"), pr = $("#plpr");
-  let price = x ? x.price : 0;
-  money(pr, (v) => {
-    price = v;
-    pr.value = v ? "Rp" + v.toLocaleString("id-ID") : "";
-  });
-  $("#plprr").onclick = () => {
-    price = 0;
-    pr.value = "";
-    pr.focus();
-  };
-  $("#plpri").onclick = (e) => {
-    const b = e.target.closest("[data-p]");
-    if (!b) return;
-    prio = b.dataset.p;
-    document.querySelectorAll("#plpri .chip").forEach((c) => c.classList.toggle("on", c === b));
-  };
-  $("#plauto").onchange = () => {
-    auto = $("#plauto").checked;
-    $("#plcatw").hidden = !auto;
-  };
-  if (x) {
-    const updMove = () => {
-      const same = S.plan.items.filter((q) => !q.done && q.prio === x.prio), i = same.indexOf(x);
-      $("#plup").disabled = i <= 0;
-      $("#pldn").disabled = i < 0 || i >= same.length - 1;
-    };
-    const move = (dir) => {
-      const same = S.plan.items.filter((q) => !q.done && q.prio === x.prio), i = same.indexOf(x), j = i + dir;
-      if (i < 0 || j < 0 || j >= same.length) return;
-      const a = S.plan.items.indexOf(same[i]), b = S.plan.items.indexOf(same[j]);
-      const before = flipCapture();
-      [S.plan.items[a], S.plan.items[b]] = [S.plan.items[b], S.plan.items[a]];
-      save();
-      render();
-      flipPlay(before);
-      const rb = document.querySelector(`#app .plbody[onclick="itemSheet(${x.id})"]`);
-      if (rb) shPrev = rb; // baris lama sudah diganti render: fokus balik ke baris barunya
-      itemSheet(x.id);
-      const up = $("#plup"), dn = $("#pldn");
-      const f = dir < 0 ? (up && !up.disabled ? up : dn) : (dn && !dn.disabled ? dn : up);
-      if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
-    };
-    updMove();
-    $("#plup").onclick = () => move(-1);
-    $("#pldn").onclick = () => move(1);
-    $("#pldel").onclick = () => {
-      close();
-      delItem(x.id);
-    };
-  }
-  let busy = false;
-  $("#plsv").onclick = () => {
-    if (busy) return;
-    const name = nm.value.replace(/\s+/g, " ").trim().slice(0, 40);
-    if (!name) {
-      nm.focus();
-      return toast("Nama barang wajib diisi");
-    }
-    if (!price) {
-      pr.focus();
-      return toast("Harga harus lebih dari 0");
-    }
-    const rec = { name, price, prio, monthly: $("#plmo").checked, auto: $("#plauto").checked, cat: $("#plcat").value || "Belanja" };
-    busy = true;
-    close();
-    const before = flipCapture();
-    if (x) {
-      Object.assign(x, rec);
-      save();
-      render();
-      flipPlay(before);
-      const rb = document.querySelector(`#app .plbody[onclick="itemSheet(${x.id})"]`);
-      if (rb) try { rb.focus({ preventScroll: true }); } catch (e) {}
-      return toast("Perubahan disimpan");
-    }
-    const nid = newPlanId();
-    S.plan.items.push({ id: nid, ...rec, done: false, txId: null });
-    pFresh = nid;
-    save();
-    render();
-    flipPlay(before);
-    const ab = document.querySelector(".pladd");
-    if (ab) try { ab.focus({ preventScroll: true }); } catch (e) {}
-    toast("Barang ditambahkan");
-  };
-  if (!x) nm.focus();
-}
 // ===== Render dashboard =====
 function render() {
   const p = period(), t = today(), tx = S.tx.filter((x) => x.d >= p.start && x.d <= p.end);
@@ -727,15 +320,12 @@ h += '<div class="colA">' + bkBanner();
     h += '</div><div class="colB">';
     h += `<div class="tabs">${[["last", "Terakhir"], ["wk", "7 hari"], ["cat", "Kategori"], ["bud", "Anggaran"], ["rec", "Rekap"]].map(([k, l]) => `<button class="chip ${hv === k ? "on" : ""}" data-k="${k}" onclick="setTab('${k}')">${l}</button>`).join("")}</div><div id="pn" class="${hv === "cat" || hv === "bud" || hv === "rec" ? "card" : ""}">${panel(hv)}</div>`;
     h += '</div>';
-  } else if (view === "plan") {
-    h = planHTML();
   } else {
     const fOn = htype !== "all" || hmon;
     h += `<div class="hd"><h2>Semua catatan</h2><button class="lnk" onclick="resetSheet()">Hapus / reset</button></div><div class="hsearch"><div class="sr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--mute);flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="Cari catatan, kategori, atau jumlah" value="${esc(qv)}" autocomplete="off"></div><button class="fbtn${fOn ? " on" : ""}" id="fb" onclick="filterSheet()" aria-label="Filter catatan${fOn ? " (aktif)" : ""}" title="Filter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></svg></button></div><div id="hl">${histHTML()}</div>`;
   }
   $("#app").innerHTML = h;
   $("#app").dataset.view = view;
-  updateNav();
   const sq = $("#sq");
   if (sq) sq.oninput = () => {
     qv = sq.value;
@@ -755,49 +345,16 @@ h += '<div class="colA">' + bkBanner();
     }
   }
   lastBig = cnt;
-  if (view === "plan") {
-    // Uang tersedia naik/turun halus dari nilai sebelumnya (0 saat pertama buka halaman).
-    const pm = $("#plmoney"), to = S.plan.money;
-    cancelAnimationFrame(cuRaf);
-    if (pm && typeof to === "number") {
-      const from = typeof planPrev === "number" ? planPrev : 0;
-      if (from !== to && !RM()) {
-        const t0 = performance.now(), dur = 450;
-        pm.textContent = rp(from);
-        (function s(n) {
-          const k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-          pm.textContent = k < 1 ? rp(from + (to - from) * e) : rp(to);
-          if (k < 1) cuRaf = requestAnimationFrame(s);
-        })(t0);
-      }
-      planPrev = to;
-    } else planPrev = null;
-  }
   render.d = 1;
   grow($("#app"));
-  pFresh = 0;
   newId = 0;
 }
 // ===== Navigasi bawah =====
-function updateNav() {
-  const n = S.plan.items.filter((x) => !x.done).length, b = $("#plbadge"), tab = document.querySelector('nav .t[data-v="plan"]');
-  if (b) {
-    b.textContent = n > 99 ? "99+" : n ? String(n) : "";
-    if (n && lastBadge !== undefined && lastBadge !== n) {
-      b.classList.remove("bp");
-      void b.offsetWidth;
-      b.classList.add("bp");
-    }
-  }
-  if (tab) tab.setAttribute("aria-label", n ? "Rencana, " + n + " barang aktif" : "Rencana");
-  lastBadge = n;
-}
 function placeInd() {
   const cs = getComputedStyle(document.querySelector("nav")), g = (n) => parseFloat(cs.getPropertyValue(n)), ts = [...document.querySelectorAll("nav .t")], i = Math.max(0, ts.findIndex((x) => x.classList.contains("on")));
   $("#ind").style.transform = "translateX(" + (i ? g("--wa") + g("--wd") + 2 * g("--tg") : 0) + "px)";
 }
 function go(v) {
-  if (!(view === "plan" && v === "plan")) planPrev = undefined; // masuk/keluar Rencana: hitungan mulai dari 0
   view = v;
   qv = "";
   document.querySelectorAll("nav .t").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
@@ -940,7 +497,7 @@ function toast(m) {
   tm = setTimeout(() => t.classList.remove("on"), 1600);
 }
 const snap = () => {
-  U = JSON.stringify({ tx: S.tx, limit: S.limit, budgets: S.budgets, xc: S.xc, plan: S.plan });
+  U = JSON.stringify({ tx: S.tx, limit: S.limit, budgets: S.budgets, xc: S.xc });
 };
 function undoToast(m) {
   const t = $("#toast");
@@ -974,7 +531,7 @@ function rm(id) {
   render();
   undoToast("Dihapus");
 }
-const bkData = () => ({ tx: S.tx, limit: S.limit, budgets: S.budgets, xc: S.xc, plan: S.plan });
+const bkData = () => ({ tx: S.tx, limit: S.limit, budgets: S.budgets, xc: S.xc });
 async function dl(n, t, m) {
   const f = new File([t], n, { type: m });
   try {
@@ -1025,7 +582,6 @@ function restore(txt) {
     if (!confirm("Timpa data sekarang dengan cadangan ini?")) return;
     snap();
     Object.assign(S, { tx: o.tx, limit: o.limit || null, budgets: o.budgets || {}, xc: o.xc });
-    if (o.plan && typeof o.plan === "object") S.plan = o.plan; // cadangan lama tanpa plan: Rencana yang ada dibiarkan
     norm();
     save();
     close();

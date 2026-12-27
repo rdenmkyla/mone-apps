@@ -1434,7 +1434,6 @@ nav {
   .tip { font-size: 13px; padding: 9px 12px; }
   nav { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
   nav .t .nl { font-size: 10.5px; }
-  .plcard { gap: 10px; padding: 11px 10px 11px 12px; }
 }
 
 /* ===== Rekap, banner cadangan, kunci PIN ===== */
@@ -1474,87 +1473,6 @@ nav {
 .cmr input { flex: 1; min-width: 0; border: 0; background: var(--card2); color: var(--ink); border-radius: 12px; padding: 12px 14px; font: 600 14px inherit; font-family: inherit; }
 .cmr input:focus { outline: 2px solid var(--acc); }
 .cmr button { flex: none; width: 44px; border: 0; border-radius: 12px; background: var(--card2); color: var(--out); font: 800 15px inherit; font-family: inherit; }
-
-/* ===== Rencana beli ===== */
-#app[data-view="plan"] { max-width: 560px; margin: 0 auto; }
-.plhd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 2px 14px; }
-.plhd h2 { font-size: 23px; font-weight: 800; letter-spacing: -.5px; }
-.plhsp { font-size: 12.5px; font-weight: 700; color: var(--mute); }
-.plm { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border-radius: 26px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(70, 70, 20, .08); }
-.plcap { font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
-.plmoney { font-size: 28px; font-weight: 900; letter-spacing: -.8px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.plmoney.none { color: var(--mute); font-size: 20px; letter-spacing: 0; font-weight: 800; }
-.plub { flex: none; border: 0; background: var(--card2); color: var(--ink); border-radius: 99px; padding: 10px 16px; min-height: 44px; font: 700 13px inherit; font-family: inherit; }
-.plchat { background: var(--g1); border-radius: 26px; padding: 14px 16px 16px; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(70, 70, 20, .08); }
-.plch { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.mas3 { width: 44px; flex: none; display: block; animation: bob 2.4s ease-in-out infinite; }
-.plch b { font-size: 12px; font-weight: 800; letter-spacing: .3px; }
-.plchat p { font-size: 15px; line-height: 1.55; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-.plh { background: var(--fl); color: var(--ink); padding: 1px 4px; margin-right: -3px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
-.pladd { width: 100%; margin: 0 0 20px; min-height: 48px; }
-.plg { margin-bottom: 20px; }
-.plgt { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 4px 8px; }
-.plgt span { font-size: 12px; font-weight: 800; color: var(--mute); text-transform: uppercase; letter-spacing: .4px; }
-.plgt small { font-size: 12px; font-weight: 600; color: var(--mute); }
-.plr { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; background: var(--sf); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 8px; padding: 2px 8px 2px 2px; }
-.plr.done { background: transparent; }
-.plr.done .plbody { opacity: .55; }
-.plr.done .pln { text-decoration: line-through; }
-.plcb { appearance: none; -webkit-appearance: none; position: relative; width: 44px; height: 44px; margin: 0; border: 0; background: transparent; cursor: pointer; display: block; flex: none; }
-.plcb::before { content: ""; position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--mute); border-radius: 8px; background: var(--card); transition: background-color .16s, border-color .16s; }
-.plcb:checked::before { background: var(--blk); border-color: var(--blk); }
-.plcb::after { content: ""; position: absolute; left: 17px; top: 16px; width: 11px; height: 6px; border-left: 2.5px solid var(--onblk); border-bottom: 2.5px solid var(--onblk); transform: rotate(-45deg); opacity: 0; }
-.plcb:checked::after { opacity: 1; }
-.plbody { border: 0; background: none; color: inherit; font: inherit; text-align: left; min-width: 0; width: 100%; min-height: 48px; padding: 8px 4px 8px 2px; display: grid; gap: 3px; border-radius: 14px; cursor: pointer; }
-.pltop { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
-.pln { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-.pltag { font-size: 11px; font-weight: 700; color: var(--mute); background: var(--card2); border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
-.plst { font-size: 11px; font-weight: 800; border-radius: 99px; padding: 3px 8px; white-space: nowrap; }
-.plst.ok { color: #096B3B; background: rgba(12, 132, 73, .14); }
-.plst.warn { color: #8A5A00; background: rgba(245, 166, 35, .2); }
-.plst.skip { color: #B4232A; background: rgba(209, 52, 58, .12); }
-.plmeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--mute); }
-.plmeta b { color: var(--ink); font-size: 14px; font-weight: 800; }
-.plchk { margin: 0 0 10px; }
-.plck { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.plck input { width: 22px; height: 22px; accent-color: var(--blk); flex: none; }
-.plsel { width: 100%; border: 0; background: var(--card2); color: var(--ink); border-radius: 14px; padding: 13px 14px; font: 600 14px inherit; font-family: inherit; min-height: 46px; }
-#sh .opt:disabled { opacity: .4; }
-
-
-
-
-@media (hover: hover) and (pointer: fine) {
-  .plub:hover { filter: brightness(.96); }
-  .plbody:hover .pln { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .plcard:hover { box-shadow: 0 10px 24px var(--sh1); }
-}
-
-/* ===== Kartu ringkas Rencana di Beranda ===== */
-.plcard { display: flex; align-items: center; gap: 12px; width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 22px; padding: 12px 12px 12px 14px; margin: 0 0 18px; text-align: left; font-family: inherit; box-shadow: 0 6px 18px var(--sh2); transition: transform var(--t-fast) var(--e-out), box-shadow .2s, border-color .18s; }
-.plcard:active { transform: scale(.985); }
-.plci { flex: none; width: 40px; height: 40px; border-radius: 14px; background: var(--acc); color: #15151d; display: grid; place-items: center; }
-.plct { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.plcttl { font-size: 14px; font-weight: 800; letter-spacing: -.1px; }
-.plcsub { font-size: 12.5px; font-weight: 600; color: var(--mute); line-height: 1.35; overflow-wrap: anywhere; }
-.plcprog { display: block; height: 5px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-top: 4px; }
-.plcprog i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--blk); transition: width .6s var(--e-spring); }
-.plcar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--mute); background: var(--card2); }
-
-/* ===== Motion Rencana: masuk berurutan, centang, FLIP, perayaan ===== */
-#app.swap .rin { animation: rin .3s var(--e-out) both; animation-delay: var(--d, 0ms); }
-@keyframes rin { from { opacity: 0; transform: translateY(10px) scale(.985); } }
-.plr.prised { animation: rin .34s var(--e-out) both; }
-.plr.just { animation: rowglow .6s ease-out; }
-.plr.just .plcb::before { animation: cbpop .34s var(--e-spring); }
-.plr.just .plcb:checked::after { animation: ckdraw .28s var(--e-out) both; }
-@keyframes rowglow { 0% { background-color: var(--fl); } 100% { } }
-@keyframes cbpop { 0% { transform: scale(1); } 35% { transform: scale(.78); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
-@keyframes ckdraw { 0% { opacity: 0; transform: rotate(-45deg) scale(.3); } 60% { opacity: 1; } 100% { opacity: 1; transform: rotate(-45deg) scale(1); } }
-.plchat.cheer { animation: cardcheer .72s ease-out; }
-.plchat.cheer .mas3 { animation: cheer .72s cubic-bezier(.34, 1.4, .5, 1), bob 2.4s ease-in-out .72s infinite; }
-@keyframes cardcheer { 0%, 100% { background-color: var(--g1); } 35% { background-color: var(--fl); } }
-@keyframes cheer { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.2) rotate(-9deg); } 62% { transform: scale(.93) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
 
 /* ===== Enhancements Animasi Vanilla ===== */
 .seg .chip:hover {
@@ -1601,18 +1519,6 @@ nav {
 }
 button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-.plr:hover {
-  transition: transform .15s var(--e-out), box-shadow .15s var(--e-out);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(70,70,20,.08);
-}
-.plr.new {
-  animation: barIn .4s var(--e-out) forwards;
-}
-@keyframes barIn {
-  from { opacity: 0; transform: translateX(-20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
 .add:active {
   transform: scale(.95) translateY(2px);
   transition: transform .1s var(--e-out);
@@ -1634,7 +1540,7 @@ input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .seg .chip:hover, .plr:hover, .add:active { transform: none !important; box-shadow: none !important; }
+  .seg .chip:hover, .add:active { transform: none !important; box-shadow: none !important; }
   .add::after, .bar i.on::after { display: none !important; }
 }
 
