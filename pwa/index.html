@@ -61,30 +61,44 @@
   <!-- Isi halaman (dirender oleh js/app.js) -->
   <main id="app" class="swap"></main>
 
-  <!-- Navbar bawah -->
+  <!-- Navbar bawah: 3 tab berlabel + tombol + di ujung kanan -->
   <nav>
     <div class="in2">
       <div class="tg">
-        <span class="ind" id="ind"></span>
+        <span class="ind" id="ind" aria-hidden="true"><i></i></span>
 
-        <button class="t on" data-v="home" aria-label="Beranda">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
-          </svg>
+        <button class="t on" type="button" data-v="home" aria-label="Beranda">
+          <span class="tic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+            </svg>
+          </span>
           <span class="nl">Beranda</span>
         </button>
 
-        <button class="add" id="addb" aria-label="Catat">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
+        <button class="t" type="button" data-v="plan" aria-label="Rencana">
+          <span class="tic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/>
+            </svg>
+            <span class="nb" id="plbadge" aria-hidden="true"></span>
+          </span>
+          <span class="nl">Rencana</span>
         </button>
 
-        <button class="t" data-v="hist" aria-label="Riwayat">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-          </svg>
+        <button class="t" type="button" data-v="hist" aria-label="Riwayat">
+          <span class="tic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+          </span>
           <span class="nl">Riwayat</span>
+        </button>
+
+        <button class="add" id="addb" type="button" aria-label="Catat">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
         </button>
       </div>
     </div>
