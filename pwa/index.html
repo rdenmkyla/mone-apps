@@ -104,6 +104,45 @@
     </div>
   </nav>
 
+  <!-- Banner saran harian di bawah navbar -->
+  <section id="banner" class="banner" hidden>
+    <div class="banner-bg"></div>
+    <div class="banner-content">
+      <div class="banner-row">
+        <span class="banner-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 12l0 8M12 21l0 8"/></svg></span>
+        <span class="banner-text" id="bannerText">Aman! Semua barang kebeli · total Rp150.000. Sisa Rp50.000/bulan</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6l6 6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Onboarding rencana untuk pengguna pertama -->
+  <div id="onboarding" class="onboarding" hidden role="dialog" aria-modal="true" aria-label="Onboarding Rencana">
+    <div class="onboarding-container">
+      <button class="onboarding-skip" aria-label="Skip">Skip</button>
+      <div class="onboarding-step" id="onb-step-1">
+        <div class="onboarding-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/></svg></div>
+        <h2 class="onboarding-title">Selamat datang di Rencana</h2>
+        <p class="onboarding-desc">Tuliskan barang-barang yang kamu mau beli, dan aku akan bantu hitung yang bisa kamu dapatkan dengan uang kamu.</p>
+        <button class="onboarding-next" aria-label="Berikutnya">Berikutnya</button>
+      </div>
+      <div class="onboarding-step" id="onb-step-2" style="display:none">
+        <div class="onboarding-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 18 12 6 18"/></svg></div>
+        <h2 class="onboarding-title">Caraku Kerja</h2>
+        <p class="onboarding-desc">Isi uang tersedia, tambahkan barang, dan aku akan menunjukkan mana yang bisa kamu beli sekarang.</p>
+      </div>
+      <div class="onboarding-step" id="onb-step-3" style="display:none">
+        <div classonboarding-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2v4M16 12vM12 8v4M5 12vM1 12h4M12 12h4M8 12H12"/></svg></div>
+        <h2 class="onboarding-title">Mulai Saja</h2>
+        <p class="onboarding-desc">Isi uang tersedia, tambahkan barang pertama, dan lihat saran ku.</p>
+        <button class="onboarding-start" aria-label="Mulai">Mulai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart visualisasi bulanan -->
+  <canvas id="chart" class="chart" width="360" height="80" aria-label="Chart bulanan pengeluaran" hidden></canvas>
+
   <!-- Overlay, bottom sheet, toast & pop-up -->
   <div class="ov" id="ov"></div>
   <div class="sheet" id="sh" role="dialog" aria-modal="true" tabindex="-1" aria-hidden="true" inert></div>
