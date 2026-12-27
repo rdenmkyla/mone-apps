@@ -764,19 +764,8 @@ function updateNav() {
   lastBadge = n;
 }
 function placeInd() {
-  const act = document.querySelector("nav .t.on"), ind = $("#ind");
-  if (!act || !ind) return;
-  ind.style.width = act.offsetWidth + "px";
-  ind.style.transform = "translateX(" + act.offsetLeft + "px)";
-}
-function pulseInd() {
-  const ind = $("#ind");
-  if (!ind || RM()) return;
-  ind.classList.remove("mv");
-  void ind.offsetWidth;
-  ind.classList.add("mv");
-  clearTimeout(pulseInd._t);
-  pulseInd._t = setTimeout(() => ind.classList.remove("mv"), 480);
+  const cs = getComputedStyle(document.querySelector("nav")), g = (n) => parseFloat(cs.getPropertyValue(n)), ts = [...document.querySelectorAll("nav .t")], i = Math.max(0, ts.findIndex((x) => x.classList.contains("on")));
+  $("#ind").style.transform = "translateX(" + (i ? g("--wa") + g("--wd") + 2 * g("--tg") : 0) + "px)";
 }
 function go(v) {
   if (!(view === "plan" && v === "plan")) planPrev = undefined; // masuk/keluar Rencana: hitungan mulai dari 0
@@ -784,7 +773,6 @@ function go(v) {
   qv = "";
   document.querySelectorAll("nav .t").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
   placeInd();
-  pulseInd();
   $("#app").classList.add("swap");
   render();
   clearTimeout(go._t);

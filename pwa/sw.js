@@ -1,4 +1,4 @@
-const V = "mone-v48";
+const V = "mone-v49";
 const FILES = ["./", "./index.html", "./css/style.css", "./js/app.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 
 // Simpan semua file inti saat pertama kali dipasang.
