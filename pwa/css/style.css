@@ -2,288 +2,46 @@
 
 /* ===== Variabel warna & tema ===== */
 :root {
-  --bg: #F3F3EE;;
-  --card: #fff;;
-  --sf: #fff;;
-  --tip: #F5F5F0;;
-  --tiptx: #3A3A36;;
-  --g1: #F2EB9E;;
-  --onblk: #fff;;
-  --navs: rgba(255,255,255,.94);;
-  --nav: rgba(255,255,255,.62);;
-  --nbd: rgba(255,255,255,.85);;
-  --hl: rgba(255,255,255,.9);;
-  --nav-on: rgba(233,220,108,.75);;
-  --grip: #D9D9D0;;
-  --ov: rgba(30,30,20,.4);;
-  --fl: #FFF6BF;;
-  --sh1: rgba(70,70,20,.1);;
-  --sh2: rgba(60,60,20,.05);;
-  --sh3: rgba(40,40,10,.14);;
-  --sh4: rgba(30,30,10,.22);;
+  --bg: #F3F3EE;
+  --card: #fff;
+  --sf: #fff;
+  --tip: #F5F5F0;
+  --tiptx: #3A3A36;
+  --g1: #F2EB9E;
+  --onblk: #fff;
+  --navs: rgba(255,255,255,.94);
+  --nav: rgba(255,255,255,.66);
+  --nbd: rgba(255,255,255,.85);
+  --hl: rgba(255,255,255,.9);
+  --nav-on: rgba(233,220,108,.75);
+  --grip: #D9D9D0;
+  --ov: rgba(30,30,20,.4);
+  --fl: #FFF6BF;
+  --sh1: rgba(70,70,20,.1);
+  --sh2: rgba(60,60,20,.05);
+  --sh3: rgba(40,40,10,.14);
+  --sh4: rgba(30,30,10,.22);
   --card2: #EEEEE8;
-  --ink: #0B0B0B;;
-  --mute: #6F6F69;;
-  --line: #E6E6DE;;
-  --in: #096B3B;;
-  --out: #D1343A;;
-    /* Fuse v3 additions */\n  --seg-active: #E9DC6C;\n  --seg-inactive: #6F6F69;\n  --banner-bg: rgba(233,220,108,.1);\n  --chart-bg: var(--card);
-  --blk: #0B0B0B;;
-  
-/* ===== Enhancements Animasi Vanilla v46 ===== */
-
-/* Hover lift chip prioritas */
-.seg .chip:hover {
-  transform: translateY(-2px) scale(1.02);
-  transition: transform .2s var(--e-out), box-shadow .2s var(--e-out);
-  box-shadow: 0 8px 20px rgba(233,220,108,.15);
-}
-@media (prefers-reduced-motion: reduce) {
-  .seg .chip:hover { transform: none !important; box-shadow: none !important; }
-}
-
-/* Ripple effect FAB press */
-.add::after {
-  content: "";
-  position: absolute;
-  inset: 50%;
-  border-radius: 50%;
-  background: rgba(255,255,255,.3);
-  opacity: 0;
-  transform: scale(0);
-  pointer-events: none;
-  transition: transform .2s var(--e-out), opacity .2s var(--e-out);
-}
-.add:active::after {
-  transform: scale(1);
-  opacity: 1;
-  transition: 0s;
-  animation: ripple .6s var(--e-out) forwards;
-}
-@keyframes ripple {
-  to { transform: scale(2); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .add::after { display: none !important; }
-  .add:active::after { animation: none !important; }
-}
-
-/* Ping effect progress 100% */
-.bar i.on::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
-  height: 12px;
-  background: var(--acc);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--acc);
-  animation: ping 1s var(--e-out) forwards;
-  position: relative;
-}
-@keyframes ping {
-  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar i.on::after { animation: none !important; opacity: 1; }
-}
-
-/* Pulse indicator navbar */
-.t.on::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: var(--acc);
-  border-radius: 50%;
-  box-shadow: 0 0 6px var(--acc);
-  animation: pulse 1.5s ease-in-out infinite;
-  transform: translateX(-50%);
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
-  50% { opacity: .5; transform: translateX(-50%) scale(1.5); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .t.on::after { animation: none !important; display: none; }
-}
-
-/* Focus-visible state */
-button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-
-/* Smooth state transition kartu */
-.plcard {
-  transition: var(--t-mid) var(--e-out) transform,
-              var(--t-mid) var(--e-out) opacity,
-              var(--t-mid) var(--e-out) background;
-  will-change: transform, opacity;
-}
-.plcard.safe { transform: scale(1.02); background: rgba(9,107,59,.14); }
-.plcard.done { transform: scale(1.01) translateY(-4px); }
-
-/* ================================ */
-
-
-/* Hover lift baris barang */
-.plr:hover {
-  transition: transform .15s var(--e-out), box-shadow .15s var(--e-out);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(70,70,20,.08);
-}
-@media (prefers-reduced-motion: reduce) {
-  .plr:hover { transform: none; box-shadow: none; }
-}
-
-/* Entrance animate item baru (ditambah kelas .new oleh JS) */
-.plr.new {
-  animation: slideIn .3s var(--e-out) forwards;
-  opacity: 0;
-  transform: translateY(10px);
-}
-@keyframes slideIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plr.new { animation: none; opacity: 1; transform: none; }
-}
-
-/* Stagger baris baru */
-.plr.new {
-  animation: barIn .4s var(--e-out) forwards;
-}
-@keyframes barIn {
-  from { opacity: 0; transform: translateX(-20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plr.new { animation: none; opacity: 1; transform: none; }
-}
-
-/* Quick confirm FAB press */
-.add:active {
-  transform: scale(.95) translateY(2px);
-  transition: transform .1s var(--e-out);
-}
-.add:active + .toast {
-  opacity: 1;
-  transition: opacity .2s var(--e-out);
-}
-@media (prefers-reduced-motion: reduce) {
-  .add:active { transform: scale(.96); }
-  .add:active + .toast { opacity: 1; transition: none; }
-}
-
-/* Progress bar hover */
-.bar:hover i {
-  transition: width .3s var(--e-out);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar:hover i { transition: width 0s; }
-}
-
-/* Chip active state hidup */
-.seg .chip.on {
-  background: var(--seg-active) !important;
-  color: var(--blk) !important;
-  box-shadow: 0 2px 6px rgba(233,220,108,.3);
-  animation: chipPop .2s var(--e-out) forwards;
-}
-@keyframes chipPop {
-  from { transform: scale(.98); }
-  to { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .seg .chip.on { animation: none; box-shadow: none; }
-}
-
-/* Banner slide-in */
-.banner {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity .3s var(--e-out), transform .3s var(--e-out);
-}
-.banner.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .banner { transition: none; }
-  .banner.active { opacity: 1; transform: none; }
-}
-
-/* ================================ *//* Motion (halus & hidup) */
+  --ink: #0B0B0B;
+  --mute: #6F6F69;
+  --line: #E6E6DE;
+  --in: #0C8449;
+  --out: #D1343A;
+  --acc: #E9DC6C;
+  --seg-active: #E9DC6C;
+  --seg-inactive: #6F6F69;
+  --blk: #0B0B0B;
+  /* Motion (halus & hidup) */
   --e-out: cubic-bezier(.22, 1, .36, 1);
   --e-spring: cubic-bezier(.34, 1.4, .5, 1);
   --t-fast: .14s;
   --t-mid: .24s;
   --t-slow: .36s;
-  color-scheme: light;;\n/* ===== Segmented Control ===== */\n.seg {\n  display: flex;\n  gap: 4px;\n  margin-top: 12px;\n}\n.seg .chip {\n  flex: 1;\n  height: 32px;\n  padding: 0 12px;\n  border-radius: 99px;\n  font: 700 11px inherit;\n  font-family: inherit;\n  background: var(--seg-inactive);\n  color: var(--ink);\n  border: 0;\n  transition: background .2s, color .2s;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.seg .chip.on {\n  background: var(--seg-active);\n  color: var(--blk);\n}\n.seg .chip:active {\n  transform: scale(.98);\n}\n\n/* ===== Banner ===== */\n.banner {\n  margin-top: 8px;\n  background: var(--banner-bg);\n  border-radius: 20px;\n  padding: 6px 10px;\n  font-size: 12px;\n  line-height: 1.4;\n  color: var(--ink);\n  display: none;\n  align-items: center;\n  gap: 6px;\n}\n.banner .banner-bg {\n  flex: 1;\n  height: 20px;\n  background: var(--acc);\n  border-radius: 10px;\n}\n.banner .banner-content {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex: 1;\n}\n.banner .banner-icon svg {\n  width: 16px;\n  height: 16px;\n}\n.banner .banner-text {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.banner .chevron {\n  width: 12px;\n  height: 12px;\n  stroke-width: 2;\n}\n\n/* ===== Onboarding ===== */\n.onboarding {\n  position: fixed;\n  top: 0; left: 0; right: 0; bottom: 0;\n  background: rgba(0,0,0,.6);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  z-index: 1000;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity .3s;\n}\n.onboarding.active {\n  opacity: 1;\n  visibility: visible;\n}\n.onboarding-container {\n  background: var(--card);\n  border-radius: 26px;\n  padding: 32px 24px;\n  max-width: 340px;\n  width: 90%;\n  text-align: center;\n  position: relative;\n  animation: onbIn .4s cubic-bezier(.22,1,.36,1);\n}\n@keyframes onbIn {\n  from { opacity: 0; transform: translateY(20px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n.onboarding .onboarding-skip,\n.onboarding .onboarding-next,\n.onboarding .onboarding-start {\n  background: var(--acc);\n  border: 0;\n  border-radius: 99px;\n  padding: 8px 16px;\n  font: 700 13px inherit;\n  color: var(--blk);\n  cursor: pointer;\n  margin: 4px;\n  transition: opacity .2s;\n}\n.onboarding .onboarding-skip:hover,\n.onboarding .onboarding-skip:focus-visible,\n.onboarding .onboarding-next:hover,\n.onboarding .onboarding-start:hover {\n  opacity: .8;\n}\n.onboarding .onboarding-skip {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  background: none;\n  color: var(--ink);\n  font-size: 12px;\n  font-weight: 700;\n}\n\n/* ===== Chart Canvas ===== */\n.chart {\n  display: block;\n  width: 360px !important;\n  height: 80px !important;\n}\n\n/* Reduced motion untuk element baru */\n@media (prefers-reduced-motion: reduce) {\n  .seg .chip,\n  .banner,\n  .onboarding-container {\n    transition: none !important;\n    animation: none !important;\n  }\n  .onboarding .onboarding-skip,\n  .onboarding .onboarding-next,\n  .onboarding .onboarding-start {\n    transition: none !important;\n  }\n}
+  color-scheme: light;
   box-sizing: border-box;
 }
-@media (prefers-color-scheme: light;;;
-    --card: #fff;;
-    --sf: #fff;;
-    --card2: #252536;
-    --ink: #0B0B0B;;
-    --mute: #6F6F69;;
-    --line: #E6E6DE;;
-    --in: #096B3B;;
-    --out: #D1343A;;
-    --blk: #0B0B0B;;
-    --onblk: #fff;;
-    --tip: #F5F5F0;;
-    --tiptx: #3A3A36;;
-    --g1: #F2EB9E;;
-    --navs: rgba(255,255,255,.94);;
-    --nav: rgba(255,255,255,.62);;
-    --nbd: rgba(255,255,255,.85);;
-    --hl: rgba(255,255,255,.9);;
-    --nav-on: rgba(233,220,108,.75);;
-    --grip: #D9D9D0;;
-    --ov: rgba(30,30,20,.4);;
-    --fl: #FFF6BF;;
-    --sh1: rgba(70,70,20,.1);;
-    --sh2: rgba(60,60,20,.05);;
-    --sh3: rgba(40,40,10,.14);;
-    --sh4: rgba(30,30,10,.22);;
-    color-scheme: light;;
-  }
-}
-:root[data-theme=dark] {
-  --bg: #F3F3EE;;
-  --card: #fff;;
-  --sf: #fff;;
-  --card2: #252536;
-  --ink: #0B0B0B;;
-  --mute: #6F6F69;;
-  --line: #E6E6DE;;
-  --in: #096B3B;;
-  --out: #D1343A;;
-  --blk: #0B0B0B;;
-  --onblk: #fff;;
-  --tip: #F5F5F0;;
-  --tiptx: #3A3A36;;
-  --g1: #F2EB9E;;
-  --navs: rgba(255,255,255,.94);;
-  --nav: rgba(255,255,255,.62);;
-  --nbd: rgba(255,255,255,.85);;
-  --hl: rgba(255,255,255,.9);;
-  --nav-on: rgba(233,220,108,.75);;
-  --grip: #D9D9D0;;
-  --ov: rgba(30,30,20,.4);;
-  --fl: #FFF6BF;;
-  --sh1: rgba(70,70,20,.1);;
-  --sh2: rgba(60,60,20,.05);;
-  --sh3: rgba(40,40,10,.14);;
-  --sh4: rgba(30,30,10,.22);;
-  color-scheme: light;;
-}
+
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -1812,13 +1570,10 @@ nav {
 .plck input { width: 22px; height: 22px; accent-color: var(--blk); flex: none; }
 .plsel { width: 100%; border: 0; background: var(--card2); color: var(--ink); border-radius: 14px; padding: 13px 14px; font: 600 14px inherit; font-family: inherit; min-height: 46px; }
 #sh .opt:disabled { opacity: .4; }
-@media (prefers-color-scheme: light;; background: rgba(94, 234, 168, .16); }
-  :root:not([data-theme=light]) .plst.warn { color: #F5C26B; background: rgba(245, 194, 107, .18); }
-  :root:not([data-theme=light]) .plst.skip { color: #FF8A8A; background: rgba(255, 138, 138, .16); }
-}
-:root[data-theme=dark] .plst.ok { color: #5EEAA8; background: rgba(94, 234, 168, .16); }
-:root[data-theme=dark] .plst.warn { color: #F5C26B; background: rgba(245, 194, 107, .18); }
-:root[data-theme=dark] .plst.skip { color: #FF8A8A; background: rgba(255, 138, 138, .16); }
+
+
+
+
 @media (hover: hover) and (pointer: fine) {
   .plub:hover { filter: brightness(.96); }
   .plbody:hover .pln { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -1850,3 +1605,102 @@ nav {
 .plchat.cheer .mas3 { animation: cheer .72s cubic-bezier(.34, 1.4, .5, 1), bob 2.4s ease-in-out .72s infinite; }
 @keyframes cardcheer { 0%, 100% { background-color: var(--g1); } 35% { background-color: var(--fl); } }
 @keyframes cheer { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.2) rotate(-9deg); } 62% { transform: scale(.93) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+
+/* ===== Enhancements Animasi Vanilla ===== */
+.seg .chip:hover {
+  transform: translateY(-2px) scale(1.02);
+  transition: transform .2s var(--e-out), box-shadow .2s var(--e-out);
+  box-shadow: 0 8px 20px rgba(233,220,108,.15);
+}
+.add::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.3);
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  transition: transform .2s var(--e-out), opacity .2s var(--e-out);
+}
+.add:active::after {
+  transform: scale(1);
+  opacity: 1;
+  transition: 0s;
+  animation: ripple .6s var(--e-out) forwards;
+}
+@keyframes ripple {
+  to { transform: scale(2); opacity: 0; }
+}
+.bar i.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--acc);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--acc);
+  animation: ping 1s var(--e-out) forwards;
+}
+@keyframes ping {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+.t.on::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--acc);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--acc);
+  animation: pulse 1.5s ease-in-out infinite;
+  transform: translateX(-50%);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  50% { opacity: .5; transform: translateX(-50%) scale(1.5); }
+}
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.plr:hover {
+  transition: transform .15s var(--e-out), box-shadow .15s var(--e-out);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(70,70,20,.08);
+}
+.plr.new {
+  animation: barIn .4s var(--e-out) forwards;
+}
+@keyframes barIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.add:active {
+  transform: scale(.95) translateY(2px);
+  transition: transform .1s var(--e-out);
+}
+.bar:hover i { transition: width .3s var(--e-out); }
+.seg .chip.on {
+  background: var(--seg-active) !important;
+  color: var(--blk) !important;
+  box-shadow: 0 2px 6px rgba(233,220,108,.3);
+  animation: chipPop .2s var(--e-out) forwards;
+}
+@keyframes chipPop {
+  from { transform: scale(.98); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .seg .chip:hover, .plr:hover, .add:active { transform: none !important; box-shadow: none !important; }
+  .add::after, .bar i.on::after, .t.on::after { display: none !important; }
+}
